@@ -1,0 +1,1 @@
+Here you can find the list and an example for each operator

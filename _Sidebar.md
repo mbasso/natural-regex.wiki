@@ -4,5 +4,6 @@
 - [How it Works](https://github.com/mbasso/natural-regex/wiki/How-it-Works)
 - [How To Use](https://github.com/mbasso/natural-regex/wiki/How-to-Use)
 - Operators
-  - [Precedence](https://github.com/mbasso/natural-regex/wiki/Precedence)
+  - [List](https://github.com/mbasso/natural-regex/wiki/List-of-Operators)
+  - [Precedence](https://github.com/mbasso/natural-regex/wiki/Operators-precedence)
 - Examples

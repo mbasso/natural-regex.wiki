@@ -1,5 +1,6 @@
 - Home
 - Getting Started
+- Cli
 - How it Works
 - How To Use
 - Operators

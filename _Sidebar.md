@@ -1,6 +1,6 @@
 - [Home](https://github.com/mbasso/natural-regex/wiki)
-- Getting Started
-- Cli
+- [Getting Started](https://github.com/mbasso/natural-regex/wiki/Getting-Started)
+- [Cli](https://github.com/mbasso/natural-regex/wiki/Cli)
 - How it Works
 - How To Use
 - Operators

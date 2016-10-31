@@ -4,14 +4,16 @@ natural-regex is a parser based on [jison](http://zaa.ch/jison/) that consists i
 npm run build
 ```
 
-a new file named `language.js` appears in the `src` folder. This is our parser.
-In `index.js` we imports this file and get the `parser` attribute.
+a new file named `language.js` is created using `jison` command line, in `src` folder. This is our parser.
+In `index.js` we can import this file and get the `parser` attribute.
 In this way we can expose the 3 static properties:
 
 ```js
-import { parser } from './language'; // language.js, parser from jison
+import { parser } from './language'; // language.js, get parser attribute
 
 NaturalRegex.parser // represents the original parser with no modifications
 NaturalRegex.parse(code: string) // use NaturalRegex.parser to parse the given string
 NaturalRegex.from(code: string) // returns a new RegExp using NaturalRegex.parse
 ```
+
+At this point, to modify the language you have to modify only the [language.jison](https://github.com/mbasso/natural-regex/blob/master/src/language.jison), so, if you want to contribute, you can add lex and grammar in this file.

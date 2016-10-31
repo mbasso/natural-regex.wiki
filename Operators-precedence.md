@@ -1,4 +1,4 @@
-Here you can find the table of operators precedence from the most to the less relevant:
+Here is the table of operators precedence from the most to the less relevant:
 
 |Operator   |
 |-----------|

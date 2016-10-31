@@ -1,4 +1,4 @@
-- Home
+- [Home](https://github.com/mbasso/natural-regex/wiki)
 - Getting Started
 - Cli
 - How it Works

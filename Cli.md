@@ -1,4 +1,4 @@
-As we said in the previous section natural-regex is also available as a [command line tool](https://github.com/mbasso/natural-regex-cli) from [npm](https://www.npmjs.com/package/natural-regex). Using this, you can easily try your regex without running your app, so, it is an interesting tool for this reason. There are also performance reasons that we have explained [here](https://github.com/mbasso/natural-regex/wiki/Getting-Started).
+As we said before natural-regex is also available as a [command line tool](https://github.com/mbasso/natural-regex-cli) from [npm](https://www.npmjs.com/package/natural-regex). Using this, you can easily try your regex without running your app, so, it is an interesting tool for this reason. There are also performance reasons that we have explained [here](https://github.com/mbasso/natural-regex/wiki/Getting-Started).
 
 To install the cli, you can simply run the following:
 

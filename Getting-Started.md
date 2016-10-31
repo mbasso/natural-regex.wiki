@@ -21,4 +21,4 @@ LoremFooOrBar.test('Lorem bar'); // this evaluates true
 LoremFooOrBar.test('Lorem text'); // this evaluates false
 ```
 
-Using this mechanism and keeping a file with all your `NaturalRegex`, you have the maximum performance and a documentation file, since they are self documentating.
+Using this mechanism and keeping a file with all your `NaturalRegex`, you have the maximum performance and a documentation file, since they are self documentating. More information can be found [here](https://github.com/mbasso/natural-regex/wiki/Cli)

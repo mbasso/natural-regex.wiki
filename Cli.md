@@ -13,6 +13,6 @@ natural-regex --parse "starts with \"Lorem\", then space and then \"foo\" or \"b
 ^(Lorem)\s(foo|bar) // this is the string that represents the regex
 ```
 
-Here is the table of the parameters:
+Here is the table of the parameters and them usage:
 
 // TODO

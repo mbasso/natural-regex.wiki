@@ -6,5 +6,3 @@
 - Operators
   - [Precedence](https://github.com/mbasso/natural-regex/wiki/Precedence)
 - Examples
-- FAQ : General
-- FAQ : Operational

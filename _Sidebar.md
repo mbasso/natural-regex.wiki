@@ -2,7 +2,7 @@
 - [Motivation](https://github.com/mbasso/natural-regex/wiki/Motivation)
 - [Getting Started](https://github.com/mbasso/natural-regex/wiki/Getting-Started)
 - [How To Use](https://github.com/mbasso/natural-regex/wiki/How-to-Use)
-- [Operators, operands and expressions](https://github.com/mbasso/natural-regex/wiki/Operators-operands-and-expressions)
+- [Operators, operands and expressions](https://github.com/mbasso/natural-regex/wiki/Operators,-operands-and-expressions)
   - [Operators](https://github.com/mbasso/natural-regex/wiki/Operators)
   - [Operands](https://github.com/mbasso/natural-regex/wiki/Operands)
   - [Expressions](https://github.com/mbasso/natural-regex/wiki/Expressions)

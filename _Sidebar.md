@@ -2,9 +2,12 @@
 - [Motivation](https://github.com/mbasso/natural-regex/wiki/Motivation)
 - [Getting Started](https://github.com/mbasso/natural-regex/wiki/Getting-Started)
 - [How To Use](https://github.com/mbasso/natural-regex/wiki/How-to-Use)
-- Operators
-  - [List](https://github.com/mbasso/natural-regex/wiki/List-of-Operators)
-  - [Precedence](https://github.com/mbasso/natural-regex/wiki/Operators-precedence)
+- Operators, operands and expressions
+  - [Operators](https://github.com/mbasso/natural-regex/wiki/Operators)
+  - [Operands](https://github.com/mbasso/natural-regex/wiki/Operands)
+  - [Expressions](https://github.com/mbasso/natural-regex/wiki/Expressions)
+  - [Helpers](https://github.com/mbasso/natural-regex/wiki/Helpers)
+  - [Precedence of operators](https://github.com/mbasso/natural-regex/wiki/Precedence-of-operators)
 - Examples
 - [Cli](https://github.com/mbasso/natural-regex/wiki/Cli)
 - [How it Works](https://github.com/mbasso/natural-regex/wiki/How-it-Works)

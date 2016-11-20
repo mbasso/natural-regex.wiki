@@ -15,4 +15,59 @@ natural-regex --parse "starts with \"Lorem\", then space and then \"foo\" or \"b
 
 Here is the table of the parameters and them usage:
 
-// TODO
+|Option            |Shortcut  |Description  |
+|------------------|----------|-------------|
+|--help            |-h        |output usage information  |
+|--version         |-V        |output the version number  |
+|--parse [code]    |-p        |parse the given natural-regex  |
+|--object          |-o        |specify that the output will be a RegExp instead of a string  |
+
+### Examples
+
+#### --help
+
+```bash
+$ natural-regex --help
+
+    Usage: natural-regex [options]
+
+    Options:
+
+      -h, --help          output usage information
+      -V, --version       output the version number
+      -p, --parse <code>  Parse the given natural-regex
+      -o, --object        Specify that the output will be a RegExp instead of a string
+
+$
+```
+
+#### --version
+
+```bash
+$ natural-regex --version
+
+    0.2.0
+
+$
+```
+
+#### --parse
+
+```bash
+$ natural-regex --parse 'starts with "Lorem", then "foo" or "bar".'
+
+    ^(Lorem)(foo|bar)
+
+$
+```
+
+#### --object
+
+```bash
+$ natural-regex --parse 'starts with "Lorem", then "foo" or "bar".' --object
+
+    Literal notation: /^(Lorem)(foo|bar)/
+    Constructor notation: new RegExp('^(Lorem)(foo|bar)')
+
+$
+```

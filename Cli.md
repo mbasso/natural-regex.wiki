@@ -20,7 +20,7 @@ Here is the table of the parameters and them usage:
 |--help            |-h        |output usage information  |
 |--version         |-V        |output the version number  |
 |--parse [code]    |-p        |parse the given natural-regex  |
-|--object          |-o        |specify that the output will be a RegExp instead of a string  |
+|--object          |-o        |specifies that the output will be a RegExp instead of a string  |
 
 ### Examples
 

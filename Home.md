@@ -4,7 +4,7 @@ This is the guide that you should use to getting started or contributing.
 Here is the Table of Contents
 
 - [Home](https://github.com/mbasso/natural-regex/wiki)
-- [Motivation](https://github.com/mbasso/natural-regex/wiki/Motivation)
+- [Motivation](Motivation)
 - [Getting Started](https://github.com/mbasso/natural-regex/wiki/Getting-Started)
 - [How To Use](https://github.com/mbasso/natural-regex/wiki/How-to-Use)
 - [Operators, operands and expressions](https://github.com/mbasso/natural-regex/wiki/Operators,-operands-and-expressions)

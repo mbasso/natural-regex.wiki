@@ -1,4 +1,4 @@
-An helper is basically a complex operand that represents a common pattern that we might want to test frequently, for example `email`, `html tag`, `url` and so on.
+An helper is basically a complex operand that represents a common pattern that we might want to test frequently, for example `email`, `html tag`, `url` and so on. We can use helpers alone or combining them with operators, just like we do with normal operands, see [examples](https://github.com/mbasso/natural-regex/wiki/Examples) sections for this.
 Here is the complete list of our helpers with their description
 
 - Base Helpers

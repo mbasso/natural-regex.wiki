@@ -12,7 +12,7 @@ Here is the complete list of our helpers with their description
   - [negative number](#negativenumber)
   - [positive number](#positivenumber)
   - [decimal](#decimal)
-  - [negative decimal](#positidecimal)
+  - [negative decimal](#negativedecimal)
   - [positive decimal](#positivedecimal)
 - Complex Helpers
   - [html tag](#htmltag)
@@ -26,7 +26,7 @@ Here is the complete list of our helpers with their description
   
 ## Base Helpers
 
-### [letter](#letter)
+### <a name="letter">letter</a>
 
 Matches a single a-z letter (case-insensitive).
 
@@ -37,7 +37,7 @@ letter.test('A'); // true
 letter.test('a'); // true
 ```
 
-### [uppercase letter](#uppercaseletter)
+### <a name="uppercaseletter">uppercase letter</a>
 
 Matches a single a-z uppercase letter.
 
@@ -48,7 +48,7 @@ letter.test('A'); // true
 letter.test('a'); // false
 ```
 
-### [lowercase letter](#lowercaseletter)
+### <a name="lowercaseletter">lowercase letter</a>
 
 Matches a single a-z lowercase letter.
 
@@ -59,7 +59,7 @@ letter.test('A'); // false
 letter.test('a'); // true
 ```
 
-### [word](#word)
+### <a name="word">word</a>
 
 Matches a word a-z word (case-insensitive).
 
@@ -71,7 +71,7 @@ word.test('FOO'); // true
 word.test('foo2'); // false
 ```
 
-### [uppercase word](#uppercaseword)
+### <a name="uppercaseword">uppercase word</a>
 
 Matches a word a-z uppercase word.
 
@@ -83,7 +83,7 @@ word.test('FOO'); // true
 word.test('foo2'); // false
 ```
 
-### [lowercase word](#lowercaseword)
+### <a name="lowercaseword">lowercase word</a>
 
 Matches a word a-z lowercase word.
 
@@ -95,7 +95,7 @@ word.test('FOO'); // false
 word.test('foo2'); // false
 ```
 
-### [number](#number)
+### <a name="number">number</a>
 
 Matches a single positive or negative integer.
 
@@ -106,7 +106,7 @@ number.test('-9'); // true
 number.test('-1.3'); // false
 ```
 
-### [positive number](#positivenumber)
+### <a name="positivenumber">positive number</a>
 
 Matches a single positive integer.
 
@@ -117,7 +117,7 @@ number.test('-9'); // false
 number.test('-1.3'); // false
 ```
 
-### [negative number](#negativenumber)
+### <a name="negativenumber">negative number</a>
 
 Matches a single negative integer.
 
@@ -128,7 +128,7 @@ number.test('-9'); // true
 number.test('-1.3'); // false
 ```
 
-### [decimal](#decimal)
+### <a name="decimal">decimal</a>
 
 Matches a single positive or negative decimal with `.` as separator.
 
@@ -141,7 +141,7 @@ decimal.test('123.5'); // true
 decimal.test('123,5'); // false
 ```
 
-### [positive decimal](#positivedecimal)
+### <a name="positivedecimal">positive decimal</a>
 
 Matches a single positive decimal with `.` as separator.
 
@@ -154,7 +154,7 @@ decimal.test('123.5'); // true
 decimal.test('123,5'); // false
 ```
 
-### [negative decimal](#negativedecimal)
+### <a name="negativedecimal">negative decimal</a>
 
 Matches a single negative decimal with `.` as separator.
 
@@ -169,7 +169,7 @@ decimal.test('123,5'); // false
 
 ## Complex Helpers
 
-### [html tag](#htmltag)
+### <a name="htmltag">html tag</a>
 
 Matches a single html tag and all its children.
 
@@ -182,7 +182,7 @@ htmlTag.test('<span foo="bar"'); // false
 htmlTag.test('<div>foo</div><div>bar</div>'); // false
 ```
 
-### [ip address](#ipaddress)
+### <a name="ipaddress">ip address</a>
 
 Matches an ip address.
 
@@ -192,7 +192,7 @@ ipAddress.test('255.255.255.255'); // true
 ipAddress.test('256.256.256.256'); // false
 ```
 
-### [url](#url)
+### <a name="url">url</a>
 
 Matches a url. http, https or nothing. Other protocols are not supported at the moment.
 
@@ -204,7 +204,7 @@ url.test('foo.bar/lorem'); // true
 url.test('http://foo/lorem'); // false
 ```
 
-### [email](#email)
+### <a name="email">email</a>
 
 Matches an email.
 
@@ -215,7 +215,7 @@ email.test('foo@bar'); // false
 email.test('foo@bar.loremipsum'); // false
 ```
 
-### [slug](#slug)
+### <a name="slug">slug</a>
 
 Matches a slug (lowercase letters, numbers and -).
 
@@ -225,7 +225,7 @@ ipAddress.test('foo-bar-lorem'); // true
 ipAddress.test('foo_bar_lorem'); // false
 ```
 
-### [hex](#hex)
+### <a name="hex">hex</a>
 
 Matches an hex, starts with # and then has 3 or 6 values.
 

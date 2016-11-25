@@ -1,8 +1,7 @@
-An helper is basically a complex operand that represents a common pattern that we might want to test frequently, for example `email`, `html tag`, `username` and so on.
+An helper is basically a complex operand that represents a common pattern that we might want to test frequently, for example `email`, `html tag`, `url` and so on.
 Here is the complete list of our helpers with their description
 
 - Base Helpers
-  - [Home](https://github.com/mbasso/natural-regex/wiki)
   - [letter](#letter)
   - [uppercase letter](#uppercaseletter)
   - [lowercase letter](#lowercaseletter)
@@ -21,8 +20,6 @@ Here is the complete list of our helpers with their description
   - [url](#url)
   - [email](#email)
   - [slug](#slug)
-  - [username](#username)
-  - [password](#password)
   - [hex](#hex)
 - Date Helpers
   - ...
@@ -31,61 +28,213 @@ Here is the complete list of our helpers with their description
 
 ### [letter](#letter)
 
-Identifies a single a-z letter (case-insensitive).
+Matches a single a-z letter (case-insensitive).
+
+```js
+const letter = NaturalRegex.from('letter');
+letter.test('9'); // false
+letter.test('A'); // true
+letter.test('a'); // true
+```
 
 ### [uppercase letter](#uppercaseletter)
 
-Identifies a single a-z uppercase letter.
+Matches a single a-z uppercase letter.
+
+```js
+const letter = NaturalRegex.from('uppercase letter');
+letter.test('9'); // false
+letter.test('A'); // true
+letter.test('a'); // false
+```
 
 ### [lowercase letter](#lowercaseletter)
 
-Identifies a single a-z lowercase letter.
+Matches a single a-z lowercase letter.
+
+```js
+const letter = NaturalRegex.from('lowercase letter');
+letter.test('9'); // false
+letter.test('A'); // false
+letter.test('a'); // true
+```
 
 ### [word](#word)
 
-Identifies a word a-z word (case-insensitive).
+Matches a word a-z word (case-insensitive).
+
+```js
+const word = NaturalRegex.from('word');
+word.test('foo'); // true
+word.test('Foo'); // true
+word.test('FOO'); // true
+word.test('foo2'); // false
+```
 
 ### [uppercase word](#uppercaseword)
 
-Identifies a word a-z uppercase word.
+Matches a word a-z uppercase word.
+
+```js
+const word = NaturalRegex.from('uppercase word');
+word.test('foo'); // false
+word.test('Foo'); // false
+word.test('FOO'); // true
+word.test('foo2'); // false
+```
 
 ### [lowercase word](#lowercaseword)
 
-Identifies a word a-z lowercase word.
+Matches a word a-z lowercase word.
+
+```js
+const word = NaturalRegex.from('lowercase word');
+word.test('foo'); // true
+word.test('Foo'); // false
+word.test('FOO'); // false
+word.test('foo2'); // false
+```
 
 ### [number](#number)
 
-Identifies a single positive or negative integer.
+Matches a single positive or negative integer.
+
+```js
+const number = NaturalRegex.from('number');
+number.test('9'); // true
+number.test('-9'); // true
+number.test('-1.3'); // false
+```
 
 ### [positive number](#positivenumber)
 
-Identifies a single positive integer.
+Matches a single positive integer.
+
+```js
+const number = NaturalRegex.from('positive number');
+number.test('9'); // true
+number.test('-9'); // false
+number.test('-1.3'); // false
+```
 
 ### [negative number](#negativenumber)
 
-Identifies a single negative integer.
+Matches a single negative integer.
+
+```js
+const number = NaturalRegex.from('negative number');
+number.test('9'); // false
+number.test('-9'); // true
+number.test('-1.3'); // false
+```
 
 ### [decimal](#decimal)
 
-Identifies a single positive or negative decimal with `.` as separator.
+Matches a single positive or negative decimal with `.` as separator.
+
+```js
+const decimal = NaturalRegex.from('decimal');
+decimal.test('10'); // true
+decimal.test('-10'); // true
+decimal.test('0.10'); // true
+decimal.test('123.5'); // true
+decimal.test('123,5'); // false
+```
 
 ### [positive decimal](#positivedecimal)
 
-Identifies a single positive decimal with `.` as separator.
+Matches a single positive decimal with `.` as separator.
+
+```js
+const decimal = NaturalRegex.from('decimal');
+decimal.test('10'); // true
+decimal.test('-10'); // false
+decimal.test('0.10'); // true
+decimal.test('123.5'); // true
+decimal.test('123,5'); // false
+```
 
 ### [negative decimal](#negativedecimal)
 
-Identifies a single negative decimal with `.` as separator.
+Matches a single negative decimal with `.` as separator.
+
+```js
+const decimal = NaturalRegex.from('decimal');
+decimal.test('10'); // false
+decimal.test('-10'); // true
+decimal.test('0.10'); // false
+decimal.test('123.5'); // false
+decimal.test('123,5'); // false
+```
 
 ## Complex Helpers
 
 ### [html tag](#htmltag)
+
+Matches a single html tag and all its children.
+
+```js
+const htmlTag = NaturalRegex.from('html tag');
+htmlTag.test('<div>foo</div>'); // true
+htmlTag.test('<img src="foo.png" />'); // true
+htmlTag.test('<div><img src="foo.png" /></div>'); // true
+htmlTag.test('<span foo="bar"'); // false
+htmlTag.test('<div>foo</div><div>bar</div>'); // false
+```
+
 ### [ip address](#ipaddress)
+
+Matches an ip address.
+
+```js
+const ipAddress = NaturalRegex.from('ip address');
+ipAddress.test('255.255.255.255'); // true
+ipAddress.test('256.256.256.256'); // false
+```
+
 ### [url](#url)
+
+Matches a url. http, https or nothing. Other protocols are not supported at the moment.
+
+```js
+const hex = NaturalRegex.from('email');
+url.test('http://foo.bar/lorem'); // true
+url.test('https://foo.bar/lorem.exp'); // true
+url.test('foo.bar/lorem'); // true
+url.test('http://foo/lorem'); // false
+```
+
 ### [email](#email)
+
+Matches an email.
+
+```js
+const hex = NaturalRegex.from('email');
+email.test('foo@bar.com'); // true
+email.test('foo@bar'); // false
+email.test('foo@bar.loremipsum'); // false
+```
+
 ### [slug](#slug)
-### [username](#username)
-### [password](#password)
+
+Matches a slug (lowercase letters, numbers and -).
+
+```js
+const slug = NaturalRegex.from('slug');
+ipAddress.test('foo-bar-lorem'); // true
+ipAddress.test('foo_bar_lorem'); // false
+```
+
 ### [hex](#hex)
+
+Matches an hex, starts with # and then has 3 or 6 values.
+
+```js
+const hex = NaturalRegex.from('hex');
+hex.test('#AF32B3'); // true
+hex.test('#AF3'); // true
+hex.test('#1234567'); // false
+hex.test('#ZZZZZZ'); // false
+```
 
 ## Date Helpers

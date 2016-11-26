@@ -359,10 +359,14 @@ seconds.test('62'); // false
 ### <a name="combinedatehelpers">combine date helpers</a>
 In order to combine date helpers together you can use normal [operators](https://github.com/mbasso/natural-regex/wiki/Operators) or a set of special rules defined here:
 - combine without additional syntax:
-    ```
-    NaturalRegex.from('hh mm ss');
-    ```
+
+  ```js
+  const time = NaturalRegex.from('yyyy MM dd');
+  time.test('20161212'); // true
+  ```
 - combine with characters:
-    ```
-    NaturalRegex.from('hh:mm:ss');
-    ```
+
+  ```js
+  const date = NaturalRegex.from('yyyy/MM/dd');
+  date.test('2016/12/12'); // true
+  ```

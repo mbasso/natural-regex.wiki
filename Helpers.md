@@ -23,13 +23,13 @@ Here is the complete list of our helpers with their description
   - [hex](#hex)
 - [Date Helpers](#datehelpers)
   - [date](#date)
-  - [dd](#dd)
-  - [MM](#MM)
-  - [yyyy](#yyyy)
+  - [dd, day](#dd)
+  - [MM, month](#MM)
+  - [yyyy, year](#yyyy)
   - [yy](#yy)
-  - [hh](#hh)
-  - [mm](#mm)
-  - [ss](#ss)
+  - [hh, hours](#hh)
+  - [mm, minutes](#mm)
+  - [ss, seconds](#ss)
   - [combine date helpers](#combinedatehelpers)
   
 ## Base Helpers
@@ -248,11 +248,74 @@ hex.test('#ZZZZZZ'); // false
 ## <a name="datehelpers">Date Helpers</a>
 
 ### <a name="date">date</a>
-### <a name="dd">dd</a>
-### <a name="MM">MM</a>
-### <a name="yyyy">yyyy</a>
+### <a name="dd">dd, day</a>
+### <a name="MM">MM, month</a>
+### <a name="yyyy">yyyy, year</a>
+
+Matches an year in numeric format, length 4.
+
+```js
+const year = NaturalRegex.from('yyyy');
+// or with natural notation
+// const year = NaturalRegex.from('year');
+year.test('0000'); // true
+year.test('2016'); // true
+year.test('3000'); // true
+year.test('96'); // false
+```
+
 ### <a name="yy">yy</a>
-### <a name="hh">hh</a>
-### <a name="mm">mm</a>
-### <a name="ss">ss</a>
+
+Matches an year in numeric format, length 2.
+
+```js
+const year = NaturalRegex.from('yy');
+year.test('00'); // true
+year.test('16'); // true
+year.test('2016'); // false
+```
+
+### <a name="hh">hh, hours</a>
+
+Matches minutes in numeric format, from 0 to 12.
+
+```js
+const hours = NaturalRegex.from('hh');
+// or with natural notation
+// const hours = NaturalRegex.from('hours');
+hours.test('00'); // false
+hours.test('12'); // true
+hours.test('13'); // false
+```
+
+### <a name="mm">mm, minutes</a>
+
+Matches minutes in numeric format, from 00 to 59.
+
+```js
+const minutes = NaturalRegex.from('mm');
+// or with natural notation
+// const minutes = NaturalRegex.from('minutes');
+minutes.test('00'); // true
+minutes.test('05'); // true
+minutes.test('59'); // true
+minutes.test('0'); // false
+minutes.test('62'); // false
+```
+
+### <a name="ss">ss, seconds</a>
+
+Matches seconds in numeric format, from 00 to 59.
+
+```js
+const seconds = NaturalRegex.from('ss');
+// or with natural notation
+// const seconds = NaturalRegex.from('seconds');
+seconds.test('00'); // true
+seconds.test('05'); // true
+seconds.test('59'); // true
+seconds.test('0'); // false
+seconds.test('62'); // false
+```
+
 ### <a name="combinedatehelpers">combine date helpers</a>

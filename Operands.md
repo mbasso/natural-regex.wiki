@@ -1,6 +1,7 @@
 - [start](#start)
 - [end](#end)
-- [{number}](#number)
+- [numbers](#number)
+- [characters](#characters)
 - [vertical tab](#verticaltab)
 - [tab](#tab)
 - [alphanumeric](#alphanumeric)
@@ -17,7 +18,6 @@
 - [any character](#anycharacter)
 - [hex](#hex)
 - [control character](#controlcharacter)
-- [characters](#characters)
 
 ### <a name="characters">characters</a>
 In natural regex a single character always represents an operand, this means that you can do something like this:

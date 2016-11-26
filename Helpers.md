@@ -248,8 +248,45 @@ hex.test('#ZZZZZZ'); // false
 ## <a name="datehelpers">Date Helpers</a>
 
 ### <a name="date">date</a>
+
+Matches a date in dd/MM/yyyy or dd-MM-yyyy format.
+
+```js
+const date = NaturalRegex.from('date');
+date.test('01/12/2016'); // true
+date.test('01-12-2016'); // true
+date.test('01-13-2016'); // false
+date.test('01.12.2016'); // false
+```
+
 ### <a name="dd">dd, day</a>
+
+Matches a day in numeric format.
+
+```js
+const day = NaturalRegex.from('MM');
+// or with natural notation
+// const day = NaturalRegex.from('mm');
+day.test('01'); // true
+day.test('12'); // true
+day.test('1'); // false
+day.test('13'); // false
+```
+
 ### <a name="MM">MM, month</a>
+
+Matches a month in numeric format.
+
+```js
+const month = NaturalRegex.from('MM');
+// or with natural notation
+// const month = NaturalRegex.from('mm');
+month.test('01'); // true
+month.test('12'); // true
+month.test('1'); // false
+month.test('13'); // false
+```
+
 ### <a name="yyyy">yyyy, year</a>
 
 Matches an year in numeric format, length 4.

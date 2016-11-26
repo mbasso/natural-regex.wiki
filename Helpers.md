@@ -246,6 +246,7 @@ hex.test('#ZZZZZZ'); // false
 ```
 
 ## <a name="datehelpers">Date Helpers</a>
+A date helper is a particular type of helper with additional grouping properties that you can find [here](#combinedatehelpers).
 
 ### <a name="date">date</a>
 
@@ -356,3 +357,12 @@ seconds.test('62'); // false
 ```
 
 ### <a name="combinedatehelpers">combine date helpers</a>
+In order to combine date helpers together you can use normal [operators](https://github.com/mbasso/natural-regex/wiki/Operators) or a set of special rules defined here:
+- combine without additional syntax:
+    ```
+    NaturalRegex.from('hh mm ss');
+    ```
+- combine with characters:
+    ```
+    NaturalRegex.from('hh:mm:ss');
+    ```

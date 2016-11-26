@@ -2,6 +2,7 @@ An helper is basically a complex operand that represents a common pattern that w
 Here is the complete list of our helpers with their description
 
 - Base Helpers
+  - [anything](#anything)
   - [letter](#letter)
   - [uppercase letter](#uppercaseletter)
   - [lowercase letter](#lowercaseletter)
@@ -33,6 +34,16 @@ Here is the complete list of our helpers with their description
   - [combine date helpers](#combinedatehelpers)
   
 ## Base Helpers
+
+### <a name="anything">anything</a>
+
+Matches anything.
+
+```js
+const anything = NaturalRegex.from('anything');
+letter.test('foo bar'); // true
+letter.test('foo'); // true
+```
 
 ### <a name="letter">letter</a>
 

@@ -1,4 +1,4 @@
-An helper is basically a complex operand that represents a common pattern that we might want to test frequently, for example `email`, `html tag`, `url` and so on. We can use helpers alone or combining them with operators, just like we do with normal operands, see [examples](https://github.com/mbasso/natural-regex/wiki/Examples) sections for this.
+An helper is basically a complex operand that represents a common pattern that we might want to test frequently, for example `email`, `html tag`, `url` and so on.
 Here is the complete list of our helpers with their description
 
 - Base Helpers
@@ -21,8 +21,16 @@ Here is the complete list of our helpers with their description
   - [email](#email)
   - [slug](#slug)
   - [hex](#hex)
-- Date Helpers
-  - ...
+- [Date Helpers](#datehelpers)
+  - [date](#date)
+  - [dd](#dd)
+  - [MM](#MM)
+  - [yyyy](#yyyy)
+  - [yy](#yy)
+  - [hh](#hh)
+  - [mm](#mm)
+  - [ss](#ss)
+  - [combine date helpers](#combinedatehelpers)
   
 ## Base Helpers
 
@@ -237,4 +245,14 @@ hex.test('#1234567'); // false
 hex.test('#ZZZZZZ'); // false
 ```
 
-## Date Helpers
+## <a name="datehelpers">Date Helpers</a>
+
+### <a name="date">date</a>
+### <a name="dd">dd</a>
+### <a name="MM">MM</a>
+### <a name="yyyy">yyyy</a>
+### <a name="yy">yy</a>
+### <a name="hh">hh</a>
+### <a name="mm">mm</a>
+### <a name="ss">ss</a>
+### <a name="combinedatehelpers">combine date helpers</a>

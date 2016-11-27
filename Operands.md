@@ -5,9 +5,9 @@
 - [vertical tab](#verticaltab)
 - [tab](#tab)
 - [alphanumeric](#alphanumeric)
-- [non letter](#nonletter)
+  - [non letter](#nonletter)
 - [space](#space)
-- [white space](#whitespace)
+  - [white space](#whitespace)
 - [null, nothing, nil](#null)
 - [newline, return](#newline)
 - [line feed](#linefeed)
@@ -18,6 +18,35 @@
 - [any character](#anycharacter)
 - [hex](#hex)
 - [control character](#controlcharacter)
+
+### <a name="start">start</a>
+Matches beginning of input. Without writing this, a regular expression can match a portion of text that is not necessary located at the beginning of the string.
+
+```js
+const oo = NaturalRegex.from('"oo"');
+const startsWithOo = NaturalRegex.from('start, "oo"');
+oo.test('foo'); // true, matches oo in foo
+startsWithOo.test('foo'); // false, oo not at the beginning of the string
+```
+
+### <a name="end">end</a>
+Matches end of input. Without writing this, the string can contains other character after the match.
+
+```js
+const oo = NaturalRegex.from('oo');
+const endsWithOo = NaturalRegex.from('oo, end');
+oo.test('foo bar'); // true, matches oo in foo
+endsWithOo.test('foo bar'); // false, oo not at the end of the string
+```
+
+### <a name="number">number</a>
+In natural regex a number always represents an operand, this means that you can do something like this:
+
+```js
+const number = NaturalRegex.from('49');
+number.test('49'); // true
+number.test('50'); // false
+```
 
 ### <a name="characters">characters</a>
 In natural regex a single character always represents an operand, this means that you can do something like this:
@@ -62,3 +91,29 @@ The following table has all the characters that can be represented in this way
 |`"`          |`quotation mark`       |
 |`\`          |`backslash`            |
 |`/`          |`slash`                |
+
+### <a name="verticaltab">vertical tab</a>
+Matches a vertical tab.
+
+### <a name="tab">tab</a>
+Matches a tab.
+
+### <a name="alphanumeric">alphanumeric</a>
+Matches an alphanumeric character (lowercase and uppercaseletter from A to Z, numbers from 0 to 9 and underscore).
+
+```js
+const a = NaturalRegex.from('alphanumeric');
+a.test('9'); // true
+a.test('_'); // true
+a.test('a'); // true
+a.test('&'); // false
+```
+
+### <a name="space">space</a>
+Matches an alphanumeric character, including space, tab, form feed, line feed.
+
+```js
+const a = NaturalRegex.from('space');
+a.test(' '); // true
+a.test('_'); // false
+```

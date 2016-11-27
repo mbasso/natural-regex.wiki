@@ -166,7 +166,7 @@ Use hex with a 2 or 4 hexademical digits to match the character with that code.
 
 ```js
 // 61 is the hexademical representation of character 'a'
-const a = NaturalRegex.from('hex 61);
+const a = NaturalRegex.from('hex 61');
 a.test('a'); // true
 a.test('b'); // false
 ```

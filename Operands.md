@@ -76,7 +76,7 @@ The following table has all the characters that can be represented in this way
 |`^`          |`caret`                |
 |`+`          |`plus`                 |
 |`-`          |`minus`                |
-|`*`          |`asterisk`             |
+|`*`          |`asterisk`, `star`     |
 |`?`          |`question mark`        |
 |`(`          |`left round bracket`   |
 |`)`          |`right round bracket`  |

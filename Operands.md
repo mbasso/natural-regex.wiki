@@ -1,4 +1,4 @@
-Here you can find the list of the operands. Please note that for the complex ones, called `Helpers` we have a separate list defined [here](https://github.com/mbasso/natural-regex/wiki/Helpers)
+Here you can find the list of the operands. Please note that for the complex ones, called `Helpers`, we have a separate list defined [here](https://github.com/mbasso/natural-regex/wiki/Helpers)
 
 - [start](#start)
 - [end](#end)

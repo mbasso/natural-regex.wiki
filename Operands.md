@@ -5,9 +5,9 @@
 - [tab](#tab)
 - [vertical tab](#verticaltab)
 - [alphanumeric](#alphanumeric)
-  - [non letter](#nonletter)
+- [non alphanumeric](#nonalphanumeric)
 - [space](#space)
-  - [white space](#whitespace)
+- [non space](#nonspace)
 - [null](#null)
 - [newline, return](#newline)
 - [line feed](#linefeed)
@@ -102,20 +102,40 @@ Matches a vertical tab (U+000B).
 Matches an alphanumeric character (lowercase and uppercaseletter from A to Z, numbers from 0 to 9 and underscore).
 
 ```js
-const a = NaturalRegex.from('alphanumeric');
-a.test('9'); // true
-a.test('_'); // true
-a.test('a'); // true
-a.test('&'); // false
+const alphanumeric = NaturalRegex.from('alphanumeric');
+alphanumeric.test('9'); // true
+alphanumeric.test('_'); // true
+alphanumeric.test('a'); // true
+alphanumeric.test('&'); // false
+```
+
+### <a name="nonalphanumeric">non alphanumeric</a>
+Matches any non alphanumeric character (anything except lowercase and uppercaseletter from A to Z, numbers from 0 to 9 and underscore).
+
+```js
+const nonAlphanumeric = NaturalRegex.from('non alphanumeric');
+nonAlphanumeric.test('9'); // false
+nonAlphanumeric.test('_'); // false
+nonAlphanumeric.test('a'); // false
+nonAlphanumeric.test('&'); // true
 ```
 
 ### <a name="space">space</a>
 Matches an alphanumeric character, including space, tab, form feed, line feed.
 
 ```js
-const a = NaturalRegex.from('space');
-a.test(' '); // true
-a.test('_'); // false
+const space = NaturalRegex.from('space');
+space.test(' '); // true
+space.test('_'); // false
+```
+
+### <a name="nonspace">non space</a>
+Matches any non space character.
+
+```js
+const nonSpace = NaturalRegex.from('non space');
+nonSpace.test(' '); // false
+nonSpace.test('_'); // true
 ```
 
 ### <a name="null">null</a>
@@ -143,9 +163,9 @@ digit.test('a'); // false
 Matches any non digit character (anything except numbers from 0 to 9).
 
 ```js
-const digit = NaturalRegex.from('non digit');
-digit.test('7'); // false
-digit.test('a'); // true
+const nonDigit = NaturalRegex.from('non digit');
+nonDigit.test('7'); // false
+nonDigit.test('a'); // true
 ```
 
 ### <a name="backspace">backspace</a>

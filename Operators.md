@@ -1,0 +1,27 @@
+Here you can find the list of the operators.
+
+- [.](#point)
+- [or](#or)
+- [starts with](#startswith)
+- [followed by](#followedby)
+- [not followed by](#notfollowedby)
+- [in charset: ... , ... and ... ;](#incharset)
+- [not in charset: ... , ... and ... ;](#notincharset)
+- [group ... end group](#group)
+- [optional more times](#optionalmoretimes)
+- [required one or more times](#requiredoneormoretimes)
+- [optional one time](#optionalonetime)
+- [times](#times)
+- [(smallest)](#smallest)
+- [minimum length](#minimumlength)
+- [length](#length)
+- [from ... to ...](#fromto)
+- [length from ... to ...](#lengthfromto)
+- [for ... times](#fortimes)
+
+- Separators
+	- [,](#comma)
+	- [and](#and)
+	- [then](#then)
+	- [, then](#commathen)
+	- [and then](#andthen)

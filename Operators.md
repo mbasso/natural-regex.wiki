@@ -22,7 +22,7 @@ Here you can find the list of the operators.
 - [Separators](#separators)
 
 ### <a name="or">or</a>
-`e or e` matches only one between the first and the second e. For example, if we want to match only one between `foo` and `bar` we can write:
+`e or e` matches only one between the first and the second `e`. For example, if we want to match only one between `foo` and `bar` we can write:
 
 ```js
   const fooOrBar = NaturalRegex.from('"foo" or "bar"');
@@ -49,6 +49,8 @@ For example, reminding that a string is an expression, we can match "foobar" or 
   // or
   NaturalRegex.from('"foo" and then "bar" or "lorem"');
 ```
+
+Here is the list of the available separators
 
 |Separator    |Usage        |
 |-------------|-------------|

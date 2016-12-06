@@ -125,7 +125,7 @@ Here is the list of the available separators
 ```js
   const foo = NaturalRegex.from('"foo", "bar" optional');
   foo.test('foo'); // true, bar is optional
-  foo.test('foobar); // true
+  foo.test('foobar'); // true
   foo.test('foo lorem'); // false
 ```
 

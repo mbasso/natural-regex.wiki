@@ -7,7 +7,7 @@
   - [Operators](https://github.com/mbasso/natural-regex/wiki/Operators)
   - [Expressions](https://github.com/mbasso/natural-regex/wiki/Expressions)
   - [Helpers](https://github.com/mbasso/natural-regex/wiki/Helpers)
-  - [Precedence of operators](https://github.com/mbasso/natural-regex/wiki/Precedence-of-operators)
+  - [Precedence and associativity of operators](https://github.com/mbasso/natural-regex/wiki/Precedence-and-associativity-of-operators)
 - [Cli](https://github.com/mbasso/natural-regex/wiki/Cli)
 - [How it Works](https://github.com/mbasso/natural-regex/wiki/How-it-Works)
 - [Examples](https://github.com/mbasso/natural-regex/wiki/Examples)

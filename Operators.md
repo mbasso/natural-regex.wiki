@@ -3,28 +3,23 @@ Here you can find the list of the operators.
 - [.](#point)
 - [or](#or)
 - [starts with](#startswith)
-- [followed by](#followedby)
-- [not followed by](#notfollowedby)
-- [in charset: ... , ... and ... ;](#incharset)
-- [not in charset: ... , ... and ... ;](#notincharset)
+- [in charset: c0, c1, c2, ...., cn;](#incharset)
+- [not in charset: c0, c1, c2, ...., cn;](#notincharset)
 - [group ... end group](#group)
-- [optional more times](#optionalmoretimes)
-- [required one or more times](#requiredoneormoretimes)
-- [optional one time](#optionalonetime)
-- [times](#times)
-- [(smallest)](#smallest)
-- [minimum length](#minimumlength)
-- [length](#length)
-- [from ... to ...](#fromto)
-- [length from ... to ...](#lengthfromto)
-- [for ... times](#fortimes)
-
 - [Separators](#separators)
-  - [,](#separators)
-  - [and](#separators)
-  - [then](#separators)
-  - [, then](#separators)
-  - [and then](#separators)
+    - [,](#separators)
+    - [and](#separators)
+    - [then](#separators)
+    - [, then](#separators)
+    - [and then](#separators)
+- [Repetitions](#repetitions)
+    - [one or more times](#oneormoretimes)
+    - [optional more times](#optionalmoretimes)
+    - [optional](#optional)
+    - [minimum {number} times](#minimumlength)
+    - [maxmimum {number} times](#maximumlength)
+    - [from {number} to {number} times](#fromto)
+    - [for {number} times](#fortimes)
 
 ### <a name="or">or</a>
 `e or e` matches only one between the first and the second `e`. For example, if we want to match only one between `foo` and `bar` we can write:
@@ -45,27 +40,45 @@ Here you can find the list of the operators.
   NaturalRegex.from('starts with "foo"');
 ```
 
-### <a name="followedby">followed by</a>
-`e followed by e` matches the first `e` only if it is followed by the second, for example:
+### <a name="incharset">in charset: c0, c1, c2, ...., cn;</a>
+`in charset: c0, c1, c2, ...., cn;` matches a single character `cn` only if it is present in the given list for example:
 
 ```js
-  const foo = NaturalRegex.from('f followed by "oo"');
-  foo.test('foo'); // true
-  foo.test('faa'); // false
-  foo.test('fuu'); // false
+  const notFoo = NaturalRegex.from('in charset: a, c, e;');
+  notFoo.test('a'); // true
+  notFoo.test('c'); // true
+  notFoo.test('x'); // false
 ```
 
-### <a name="notfollowedby">not followed by</a>
-`e not followed by e` matches the first `e` only if it is not followed by the second, for example:
+You can also use a range of character or number:
 
 ```js
-  const notFoo = NaturalRegex.from('f not followed by "oo"');
-  notFoo.test('foo'); // false
-  notFoo.test('faa'); // true
-  notFoo.test('fuu'); // true
+  const notFoo = NaturalRegex.from('in charset: from a to z, from 0 to 9;');
+  notFoo.test('a'); // true
+  notFoo.test('7'); // true
+  notFoo.test('A'); // false, uppercase
 ```
 
-### <a name="separators">Separators</a>
+### <a name="notincharset">not in charset: c0, c1, c2, ...., cn;</a>
+`in charset: c0, c1, c2, ...., cn;` matches a single character `cn` only if it is not present in the given list for example:
+
+```js
+  const notFoo = NaturalRegex.from('not in charset: a, c, e;');
+  notFoo.test('a'); // false
+  notFoo.test('c'); // false
+  notFoo.test('x'); // true
+```
+
+You can also use a range of character or number:
+
+```js
+  const notFoo = NaturalRegex.from('not in charset: from a to c, from h to z;');
+  notFoo.test('a'); // false
+  notFoo.test('e'); // true
+  notFoo.test('z'); // false
+```
+
+## <a name="separators">Separators</a>
 A separator is a special character that can be used to chain 2 expressions or to maintain a natural notation.
 For example, reminding that a string is an expression, we can match "foobar" or "foolorem" in 2 ways:
 
@@ -84,3 +97,77 @@ Here is the list of the available separators
 |`then`       |`e then e`     |
 |`, then`     |`e , then e`   |
 |`and then`   |`e and then e` |
+
+## <a name="repetitions">Repetitions</a>
+### <a name="oneormoretimes">one or more times</a>
+`e one or more times` matches `e` from one to infinite times:
+
+```js
+  const foo = NaturalRegex.from('"foo" one or more times');
+  foo.test('foo'); // true
+  foo.test('foofoofoo'); // true
+  foo.test('bar'); // false
+```
+
+### <a name="optionalmoretimes">optional more times</a>
+`e optional more times` matches `e` from zero to infinite times:
+
+```js
+  const foo = NaturalRegex.from('"foo", o optional more times');
+  foo.test('foo'); // true, third o is optional
+  foo.test('foooooooo'); // true
+  foo.test('fo'); // false
+```
+
+### <a name="optional">optional</a>
+`e optional` matches `e` from zero to one time:
+
+```js
+  const foo = NaturalRegex.from('"foo", "bar" optional');
+  foo.test('foo'); // true, bar is optional
+  foo.test('foobar); // true
+  foo.test('foo lorem'); // false
+```
+
+### <a name="minimumlength">minimum {number} times</a>
+`e minimum {number} times` matches `e` from `{number}` to infinite times:
+
+```js
+  const foo = NaturalRegex.from('"foo" minimum 3 times');
+  foo.test('foo'); // false, 1 time
+  foo.test('foofoo'); // true
+  foo.test('foofoofoo'); // true
+  foo.test('foofoofoofoo'); // true
+```
+
+### <a name="maximumlength">maximum {number} times</a>
+`e maximum {number} times` matches `e` from one to `{number}` times:
+
+```js
+  const foo = NaturalRegex.from('"foo" maximum 3 times');
+  foo.test('foo'); // true
+  foo.test('foofoo'); // true
+  foo.test('foofoofoo'); // true
+  foo.test('foofoofoofoo'); // false, 4 times
+```
+
+### <a name="fromto">from {number} to {number} times</a>
+`e from {number} to {number} times` matches `e` from `{number}` to `{number}` times:
+
+```js
+  const foo = NaturalRegex.from('"foo" from 2 to 4 times');
+  foo.test('foo'); // false, 1 time
+  foo.test('foofoo'); // true
+  foo.test('foofoofoo'); // true
+  foo.test('foofoofoofoofoo'); // false, 5 times
+```
+
+### <a name="fortimes">for {number} times</a>
+`e for {number} times` matches `e` exactly `{number}` times:
+
+```js
+  const foo = NaturalRegex.from('"foo" for 3 times');
+  foo.test('foo'); // false, 1 time
+  foo.test('foofoofoo'); // true
+  foo.test('foofoofoofoofoo'); // false, 5 times
+```

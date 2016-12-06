@@ -1,19 +1,20 @@
 Here is the table of operators precedence from the most to the less relevant:
 
-|Operator   |
-|-----------|
-|`group` & `end group`|
-|`.`|
-|`in charset:` & `not in charset:`|
-|`"`|
-|`minimum length`|
-|`length`|
-|`from` & `to`|
-|`for {number} times`|
-|`optional more times`|
-|`required one or more times`|
-|`optional one time`|
-|`followed by` & `not followed by`|
-|`and`, `then`, `,` ...|
-|`starts with`|
-|`or`|
+|Operator   |Associativity   |
+|-----------|----------------|
+|`group` & `end group`|left  |
+|`.`|left  |
+|`in charset:` & `not in charset:`|left  |
+|`"`|left  |
+|`minimum length`|left  |
+|`length`|left  |
+|`from` & `to`|left  |
+|`for {number} times`|left  |
+|`optional more times`|left  |
+|`required one or more times`|left  |
+|`optional one time`|left  |
+|`minimum {number} times`|left  |
+|`maximum {number} times`|left  |
+|`and`, `then`, `,` ...|left  |
+|`starts with`|left  |
+|`or`|left  |

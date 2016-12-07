@@ -10,7 +10,6 @@ Here is the Table of Contents
 - [Operators, operands and expressions](Operators,-operands-and-expressions)
   - [Operands](Operands)
   - [Operators](Operators)
-  - [Expressions](Expressions)
   - [Helpers](Helpers)
   - [Precedence of operators](Precedence-of-operators)
 - [Cli](Cli)

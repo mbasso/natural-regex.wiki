@@ -1,82 +1,26 @@
 Here you can find the list of the operators.
 
-- [.](#point)
-- [or](#or)
-- [starts with](#startswith)
-- [in charset: c0, c1, c2, ...., cn;](#incharset)
-- [not in charset: c0, c1, c2, ...., cn;](#notincharset)
-- [group ... end group](#group)
 - [Separators](#separators)
-    - [,](#separators)
-    - [and](#separators)
-    - [then](#separators)
-    - [, then](#separators)
-    - [and then](#separators)
+  - [.](#separators)
+  - [,](#separators)
+  - [and](#separators)
+  - [then](#separators)
+  - [, then](#separators)
+  - [and then](#separators)
 - [Repetitions](#repetitions)
-    - [one or more times](#oneormoretimes)
-    - [optional more times](#optionalmoretimes)
-    - [optional](#optional)
-    - [minimum {number} times](#minimumlength)
-    - [maxmimum {number} times](#maximumlength)
-    - [from {number} to {number} times](#fromto)
-    - [for {number} times](#fortimes)
-
-### <a name="or">or</a>
-`e or e` matches only one between the first and the second `e`. For example, if we want to match only one between `foo` and `bar` we can write:
-
-```js
-  const fooOrBar = NaturalRegex.from('"foo" or "bar"');
-  fooOrBar.test('foo'); // true
-  fooOrBar.test('bar'); // true
-  fooOrBar.test('foobar'); // false
-  fooOrBar.test('foofoo'); // false
-```
-
-### <a name="startswith">starts with</a>
-`starts with e` indicates that a string must start with the given expression. Reminding to [start](https://github.com/mbasso/natural-regex/wiki/Operands#start) operands, these 2 are equal:
-
-```js
-  NaturalRegex.from('start, "foo"');
-  NaturalRegex.from('starts with "foo"');
-```
-
-### <a name="incharset">in charset: c0, c1, c2, ...., cn;</a>
-`in charset: c0, c1, c2, ...., cn;` matches a single character `cn` only if it is present in the given list for example:
-
-```js
-  const notFoo = NaturalRegex.from('in charset: a, c, e;');
-  notFoo.test('a'); // true
-  notFoo.test('c'); // true
-  notFoo.test('x'); // false
-```
-
-You can also use a range of character or number:
-
-```js
-  const notFoo = NaturalRegex.from('in charset: from a to z, from 0 to 9;');
-  notFoo.test('a'); // true
-  notFoo.test('7'); // true
-  notFoo.test('A'); // false, uppercase
-```
-
-### <a name="notincharset">not in charset: c0, c1, c2, ...., cn;</a>
-`in charset: c0, c1, c2, ...., cn;` matches a single character `cn` only if it is not present in the given list for example:
-
-```js
-  const notFoo = NaturalRegex.from('not in charset: a, c, e;');
-  notFoo.test('a'); // false
-  notFoo.test('c'); // false
-  notFoo.test('x'); // true
-```
-
-You can also use a range of character or number:
-
-```js
-  const notFoo = NaturalRegex.from('not in charset: from a to c, from h to z;');
-  notFoo.test('a'); // false
-  notFoo.test('e'); // true
-  notFoo.test('z'); // false
-```
+  - [one or more times](#oneormoretimes)
+  - [optional more times](#optionalmoretimes)
+  - [optional](#optional)
+  - [minimum {number} times](#minimumlength)
+  - [maxmimum {number} times](#maximumlength)
+  - [from {number} to {number} times](#fromto)
+  - [for {number} times](#fortimes)
+- [Others](#others)
+  - [or](#or)
+  - [starts with](#startswith)
+  - [in charset: c0, c1, c2, ...., cn;](#incharset)
+  - [not in charset: c0, c1, c2, ...., cn;](#notincharset)
+  - [group e end group](#group)
 
 ## <a name="separators">Separators</a>
 A separator is a special character that can be used to chain 2 expressions or to maintain a natural notation.
@@ -92,6 +36,7 @@ Here is the list of the available separators
 
 |Separator    |Usage          |
 |-------------|---------------|
+|`.`          |`e.` or `e. e` |
 |`,`          |`e , e`        |
 |`and`        |`e and e`      |
 |`then`       |`e then e`     |
@@ -170,4 +115,81 @@ Here is the list of the available separators
   foo.test('foo'); // false, 1 time
   foo.test('foofoofoo'); // true
   foo.test('foofoofoofoofoo'); // false, 5 times
+```
+
+## <a name="others">Others</a>
+### <a name="or">or</a>
+`e or e` matches only one between the first and the second `e`. For example, if we want to match only one between `foo` and `bar` we can write:
+
+```js
+  const fooOrBar = NaturalRegex.from('"foo" or "bar"');
+  fooOrBar.test('foo'); // true
+  fooOrBar.test('bar'); // true
+  fooOrBar.test('foobar'); // false
+  fooOrBar.test('foofoo'); // false
+```
+
+### <a name="startswith">starts with</a>
+`starts with e` indicates that a string must start with the given expression. Reminding to [start](https://github.com/mbasso/natural-regex/wiki/Operands#start) operands, these 2 are equal:
+
+```js
+  NaturalRegex.from('start, "foo"');
+  NaturalRegex.from('starts with "foo"');
+```
+
+### <a name="incharset">in charset: c0, c1, c2, ...., cn;</a>
+`in charset: c0, c1, c2, ...., cn;` matches a single character `cn` only if it is present in the given list for example:
+
+```js
+  const notFoo = NaturalRegex.from('in charset: a, c, e;');
+  notFoo.test('a'); // true
+  notFoo.test('c'); // true
+  notFoo.test('x'); // false
+```
+
+You can also use a range of character or number:
+
+```js
+  const notFoo = NaturalRegex.from('in charset: from a to z, from 0 to 9;');
+  notFoo.test('a'); // true
+  notFoo.test('7'); // true
+  notFoo.test('A'); // false, uppercase
+```
+
+### <a name="notincharset">not in charset: c0, c1, c2, ...., cn;</a>
+`in charset: c0, c1, c2, ...., cn;` matches a single character `cn` only if it is not present in the given list for example:
+
+```js
+  const notFoo = NaturalRegex.from('not in charset: a, c, e;');
+  notFoo.test('a'); // false
+  notFoo.test('c'); // false
+  notFoo.test('x'); // true
+```
+
+You can also use a range of character or number:
+
+```js
+  const notFoo = NaturalRegex.from('not in charset: from a to c, from h to z;');
+  notFoo.test('a'); // false
+  notFoo.test('e'); // true
+  notFoo.test('z'); // false
+```
+
+### <a name="group">group e end group</a>
+`group e end group` is a special operator that wrap explicitly the given `e` inside a group. In this way you can apply and operator to the entire group, for example:
+
+```js
+  // without group
+  const noGroup = NaturalRegex.from('"foo", space and then "bar" one or more times');
+  noGroup.test('foo barbar'); // true
+  noGroup.test('foo barfoo bar'); // false
+  // with group
+  const withGroup = NaturalRegex.from(`
+    group
+      "foo", space and then "bar"
+    end group
+    one or more times
+  `);
+  withGroup.test('foo barbar'); // true
+  withGroup.test('foo barfoo bar'); // false
 ```

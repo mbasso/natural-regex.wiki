@@ -17,7 +17,7 @@ NaturalRegex.from(code: string) // returns a new RegExp using NaturalRegex.parse
 NaturalRegex.replace({
   string: string to replace,
   match: natural regex string,
-  replace: string that replace matches,
+  replace: string that replaces matches,
 }) // returns a new string with replaced values
 ```
 

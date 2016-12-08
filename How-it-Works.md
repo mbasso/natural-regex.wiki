@@ -18,7 +18,7 @@ NaturalRegex.replace({
   string: string to replace,
   match: natural regex string,
   replace: string that replace matches,
-}) // returns a new string using with replaced values
+}) // returns a new string with replaced values
 ```
 
 At this point, to modify the language you have to modify only the [language.jison](https://github.com/mbasso/natural-regex/blob/master/src/language.jison), so, if you want to contribute, you can add lex and grammar in this file.

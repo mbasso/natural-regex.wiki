@@ -1,5 +1,6 @@
 - [Validate function arguments](#functionarguments)
 - [Validate form](#form)
+- [Replace strings](#replace)
 
 ### <a name="functionarguments">Validate function arguments</a>
 Supposing that we have a function that makes an element draggable and accepts two arguments:
@@ -35,4 +36,15 @@ function validateForm() {
     throw new Error('values are not valid');
   }
 }
+```
+
+### <a name="replace">Replace strings</a>
+
+```js
+NaturalRegex.replace({
+  string: 'Examples with foo are awesome',
+  match: '"foo"',
+  replace: 'bar',
+});
+// 'Examples with bar are awesome'
 ```

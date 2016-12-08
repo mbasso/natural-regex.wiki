@@ -29,7 +29,7 @@ function validateForm() {
                                 .from('starts with email, end')
                                 .test(form.email.value);
   const isDateValid = NaturalRegex
-                                .from('starts with email, end')
+                                .from('starts with dd/MM/yyyy, end')
                                 .test(form.date.value);
   if (!isEmailValid || !isDateValid) {
     throw new Error('values are not valid');

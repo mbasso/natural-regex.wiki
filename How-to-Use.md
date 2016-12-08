@@ -19,7 +19,7 @@ const regexString = NaturalRegex.parse('starts with "Lorem", then space and then
 const regex = new RegExp(regexString);
 ```
 
-### NaturalRegex.from(code: string)
+### NaturalRegex.from(code: string, flags: string)
 
 Returns a [RegExp](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp) Object corresponding to the natural-regex given as parameter.
 

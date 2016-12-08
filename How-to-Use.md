@@ -27,3 +27,16 @@ Returns a [RegExp](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Refer
 const LoremFooOrBar = NaturalRegex.from('starts with "Lorem", then space and then "foo" or "bar"');
 LoremFooOrBar.test('Lorem bar'); // this evaluates true
 ```
+
+### NaturalRegex.replace({ string: string, match: string, replace: string })
+
+Returns a new version of `string` with replaced matches, given from `match` natural-regex, with `replace` string
+
+```js
+const newString = NaturalRegex.replace({
+  string: 'foo is awesome, foo!',
+  match: 'starts with "foo"',
+  replace: 'bar',
+});
+// newString === 'bar is awesome, foo!'
+```

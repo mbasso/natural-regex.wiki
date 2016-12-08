@@ -1,4 +1,5 @@
 - [Validate function arguments](#functionarguments)
+- [Validate HTML 4 ids](#htmlids)
 - [Validate form](#form)
 - [Replace strings](#replace)
 
@@ -18,6 +19,26 @@ function makeDraggable(element, axis) {
     throw new Error('axis parameter is not valid');
   }
 }
+```
+
+### <a name="htmlids">Validate HTML 4 ids</a>
+Supposing that we want to validate an id in HTML 4 (we are not using HTML 5 because is more permissive, we want to build a quite complex regex) and we have this specification
+
+> ID and NAME tokens must begin with a letter ([A-Za-z]) and may be followed by any number of letters, digits ([0-9]), hyphens ("-"), underscores ("_"), colons (":"), and periods (".").
+
+We can write the following
+
+```js
+const htmlId = NaturalRegex.from(`
+  starts with letter,
+    group
+      letter or digit or - or _ or : or .
+    end group
+  optional more times,
+  end
+`);
+htmlId.test('4_foo'); // false
+htmlId.test('bar_foo'); // true
 ```
 
 ### <a name="form">Validate form</a>

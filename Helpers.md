@@ -20,6 +20,7 @@ Here is the complete list of our helpers with their description
   - [ip address](#ipaddress)
   - [url](#url)
   - [email](#email)
+  - [locale](#locale)
   - [slug](#slug)
   - [hex](#hex)
 - [Date Helpers](#datehelpers)
@@ -232,6 +233,17 @@ const hex = NaturalRegex.from('email');
 email.test('foo@bar.com'); // true
 email.test('foo@bar'); // false
 email.test('foo@bar.loremipsum'); // false
+```
+
+### <a name="locale">locale</a>
+
+Matches a locale composed by two lowercase letters and eventually a minus with two uppercase letters.
+
+```js
+const locale = NaturalRegex.from('start, locale, end');
+locale.test('en-US'); // true
+locale.test('en'); // true
+locale.test('en-us'); // false
 ```
 
 ### <a name="slug">slug</a>

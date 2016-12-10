@@ -27,9 +27,9 @@ A separator is a special character that can be used to chain 2 expressions or to
 For example, reminding that a string is an expression, we can match "foobar" or "foolorem" in 2 ways:
 
 ```js
-  NaturalRegex.from('"foobar" or "foolorem"');
+  NaturalRegex.from('foobar or foolorem');
   // or
-  NaturalRegex.from('"foo" and then "bar" or "lorem"');
+  NaturalRegex.from('foo and then bar or lorem');
 ```
 
 Here is the list of the available separators
@@ -48,7 +48,7 @@ Here is the list of the available separators
 `e one or more times` matches `e` from one to infinite times:
 
 ```js
-  const foo = NaturalRegex.from('"foo" one or more times');
+  const foo = NaturalRegex.from('foo one or more times');
   foo.test('foo'); // true
   foo.test('foofoofoo'); // true
   foo.test('bar'); // false
@@ -58,7 +58,7 @@ Here is the list of the available separators
 `e optional more times` matches `e` from zero to infinite times:
 
 ```js
-  const foo = NaturalRegex.from('"foo", o optional more times');
+  const foo = NaturalRegex.from('foo, o optional more times');
   foo.test('foo'); // true, third o is optional
   foo.test('foooooooo'); // true
   foo.test('fo'); // false
@@ -68,7 +68,7 @@ Here is the list of the available separators
 `e optional` matches `e` from zero to one time:
 
 ```js
-  const foo = NaturalRegex.from('"foo", "bar" optional');
+  const foo = NaturalRegex.from('foo, bar optional');
   foo.test('foo'); // true, bar is optional
   foo.test('foobar'); // true
   foo.test('foo lorem'); // false
@@ -78,7 +78,7 @@ Here is the list of the available separators
 `e minimum {number} times` matches `e` from `{number}` to infinite times:
 
 ```js
-  const foo = NaturalRegex.from('"foo" minimum 3 times');
+  const foo = NaturalRegex.from('foo minimum 3 times');
   foo.test('foo'); // false, 1 time
   foo.test('foofoo'); // true
   foo.test('foofoofoo'); // true
@@ -89,7 +89,7 @@ Here is the list of the available separators
 `e maximum {number} times` matches `e` from one to `{number}` times:
 
 ```js
-  const foo = NaturalRegex.from('"foo" maximum 3 times');
+  const foo = NaturalRegex.from('foo maximum 3 times');
   foo.test('foo'); // true
   foo.test('foofoo'); // true
   foo.test('foofoofoo'); // true
@@ -100,7 +100,7 @@ Here is the list of the available separators
 `e from {number} to {number} times` matches `e` from `{number}` to `{number}` times:
 
 ```js
-  const foo = NaturalRegex.from('"foo" from 2 to 4 times');
+  const foo = NaturalRegex.from('foo from 2 to 4 times');
   foo.test('foo'); // false, 1 time
   foo.test('foofoo'); // true
   foo.test('foofoofoo'); // true
@@ -111,7 +111,7 @@ Here is the list of the available separators
 `e for {number} times` matches `e` exactly `{number}` times:
 
 ```js
-  const foo = NaturalRegex.from('"foo" for 3 times');
+  const foo = NaturalRegex.from('foo for 3 times');
   foo.test('foo'); // false, 1 time
   foo.test('foofoofoo'); // true
   foo.test('foofoofoofoofoo'); // false, 5 times
@@ -122,7 +122,7 @@ Here is the list of the available separators
 `e or e` matches only one between the first and the second `e`. For example, if we want to match only one between `foo` and `bar` we can write:
 
 ```js
-  const fooOrBar = NaturalRegex.from('"foo" or "bar"');
+  const fooOrBar = NaturalRegex.from('foo or bar');
   fooOrBar.test('foo'); // true
   fooOrBar.test('bar'); // true
   fooOrBar.test('foobar'); // false
@@ -133,8 +133,8 @@ Here is the list of the available separators
 `starts with e` indicates that a string must start with the given expression. Reminding to [start](https://github.com/mbasso/natural-regex/wiki/Operands#start) operands, these 2 are equal:
 
 ```js
-  NaturalRegex.from('start, "foo"');
-  NaturalRegex.from('starts with "foo"');
+  NaturalRegex.from('start, foo');
+  NaturalRegex.from('starts with foo');
 ```
 
 ### <a name="incharset">in charset: c0, c1, c2, ...., cn;</a>
@@ -180,13 +180,13 @@ You can also use a range of character or number:
 
 ```js
   // without group
-  const noGroup = NaturalRegex.from('"foo", space and then "bar" one or more times');
+  const noGroup = NaturalRegex.from('foo, space and then bar one or more times');
   noGroup.test('foo barbar'); // true
   noGroup.test('foo barfoo bar'); // false
   // with group
   const withGroup = NaturalRegex.from(`
     group
-      "foo", space and then "bar"
+      foo, space and then bar
     end group
     one or more times
   `);

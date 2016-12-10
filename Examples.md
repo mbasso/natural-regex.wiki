@@ -13,7 +13,7 @@ we can validate `axis` parameter as follows
 ```js
 function makeDraggable(element, axis) {
   const isAxisValid = NaturalRegex
-                                .from('start, x or y or "both", end.')
+                                .from('start, x or y or both, end.')
                                 .test(axis);
   if (!isAxisValid) {
     throw new Error('axis parameter is not valid');
@@ -64,7 +64,7 @@ function validateForm() {
 ```js
 NaturalRegex.replace({
   string: 'Examples with foo are awesome',
-  match: '"foo"',
+  match: 'foo',
   replace: 'bar',
 });
 // 'Examples with bar are awesome'

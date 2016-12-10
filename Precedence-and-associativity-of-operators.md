@@ -17,4 +17,5 @@ Here is the table of operators precedence from the most to the less relevant:
 |`maximum {number} times`|left  |
 |`and`, `then`, `,` ...|left  |
 |`starts with`|left  |
+|`ends with`|left  |
 |`or`|left  |

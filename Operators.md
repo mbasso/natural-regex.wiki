@@ -18,6 +18,7 @@ Here you can find the list of the operators.
 - [Others](#others)
   - [or](#or)
   - [starts with](#startswith)
+  - [ends with](#endswith)
   - [in charset: c0, c1, c2, ...., cn;](#incharset)
   - [not in charset: c0, c1, c2, ...., cn;](#notincharset)
   - [group e end group](#group)
@@ -130,11 +131,19 @@ Here is the list of the available separators
 ```
 
 ### <a name="startswith">starts with</a>
-`starts with e` indicates that a string must start with the given expression. Reminding to [start](https://github.com/mbasso/natural-regex/wiki/Operands#start) operands, these 2 are equal:
+`starts with e` indicates that a string must start with the given expression. Reminding to [start](https://github.com/mbasso/natural-regex/wiki/Operands#start) operand, these 2 are equal:
 
 ```js
   NaturalRegex.from('start, foo');
   NaturalRegex.from('starts with foo');
+```
+
+### <a name="endswith">ends with</a>
+`ends with e` indicates that a string must end with the given expression. Reminding to [end](https://github.com/mbasso/natural-regex/wiki/Operands#end) operand, these 2 are equal:
+
+```js
+  NaturalRegex.from('foo, end');
+  NaturalRegex.from('ends with foo');
 ```
 
 ### <a name="incharset">in charset: c0, c1, c2, ...., cn;</a>

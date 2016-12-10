@@ -15,7 +15,7 @@ This represents the native [jison parser](https://zaa.ch/jison/docs/#using-the-g
 Returns a string that represents the native regex corresponding to the natural-regex given as parameter.
 
 ```js
-const regexString = NaturalRegex.parse('starts with "Lorem", then space and then "foo" or "bar"');
+const regexString = NaturalRegex.parse('starts with Lorem, then space and then foo or bar');
 const regex = new RegExp(regexString);
 ```
 
@@ -24,7 +24,7 @@ const regex = new RegExp(regexString);
 Returns a [RegExp](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp) Object corresponding to the natural-regex given as parameter.
 
 ```js
-const LoremFooOrBar = NaturalRegex.from('starts with "Lorem", then space and then "foo" or "bar"');
+const LoremFooOrBar = NaturalRegex.from('starts with Lorem, then space and then foo or bar');
 LoremFooOrBar.test('Lorem bar'); // this evaluates true
 ```
 
@@ -35,7 +35,7 @@ Returns a new version of `string` with replaced matches, given from `match` natu
 ```js
 const newString = NaturalRegex.replace({
   string: 'foo is awesome, foo!',
-  match: 'starts with "foo"',
+  match: 'starts with foo',
   replace: 'bar',
 });
 // newString === 'bar is awesome, foo!'

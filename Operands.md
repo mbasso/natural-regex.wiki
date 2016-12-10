@@ -1,45 +1,26 @@
 Here you can find the list of the operands. Please note that for the complex ones, called `Helpers`, we have a separate list defined [here](https://github.com/mbasso/natural-regex/wiki/Helpers)
 
-- [start](#start)
-- [end](#end)
 - [numbers](#number)
 - [characters](#characters)
-- [tab](#tab)
-- [vertical tab](#verticaltab)
-- [alphanumeric](#alphanumeric)
-- [non alphanumeric](#nonalphanumeric)
+- [words](#words)
+- [start](#start)
+- [end](#end)
 - [space](#space)
 - [non space](#nonspace)
+- [alphanumeric](#alphanumeric)
+- [non alphanumeric](#nonalphanumeric)
+- [digit](#digit)
+- [non digit](#nondigit)
+- [any character](#anycharacter)
+- [tab](#tab)
+- [vertical tab](#verticaltab)
 - [null](#null)
 - [newline, return](#newline)
 - [line feed](#linefeed)
 - [form feed](#formfeed)
-- [digit](#digit)
-- [non digit](#nondigit)
 - [backspace](#backspace)
-- [any character](#anycharacter)
 - [hex](#hex)
 - [ctrl+](#ctrl)
-
-### <a name="start">start</a>
-Matches beginning of input. Without writing this, a regular expression can match a portion of text that is not necessary located at the beginning of the string.
-
-```js
-const oo = NaturalRegex.from('"oo"');
-const startsWithOo = NaturalRegex.from('start, "oo"');
-oo.test('foo'); // true, matches oo in foo
-startsWithOo.test('foo'); // false, oo not at the beginning of the string
-```
-
-### <a name="end">end</a>
-Matches end of input. Without writing this, the string can contains other character after the match.
-
-```js
-const oo = NaturalRegex.from('oo');
-const endsWithOo = NaturalRegex.from('oo, end');
-oo.test('foo bar'); // true, matches oo in foo
-endsWithOo.test('foo bar'); // false, oo not at the end of the string
-```
 
 ### <a name="number">number</a>
 In natural regex a number always represents an operand, this means that you can do something like this:
@@ -95,11 +76,67 @@ The following table has all the characters that can be represented in this way
 |`\`          |`backslash`            |
 |`/`          |`slash`                |
 
-### <a name="tab">tab</a>
-Matches a tab (U+0009).
+### <a name="words">words</a>
+In natural regex a word always represents an operand, this means that you can do something like this:
 
-### <a name="verticaltab">vertical tab</a>
-Matches a vertical tab (U+000B).
+```js
+const foo = NaturalRegex.from('foo');
+foo.test('foo'); // true
+foo.test('bar'); // false
+```
+
+A word can contain any character except "," and ".", if you want to use them, you can do something like this:
+
+```js
+const fooAndBar = NaturalRegex.from('foo, comma, space and then bar');
+fooAndBar.test('foo, bar'); // true
+```
+
+If you want to match literally a word like "comma" that is a language keyword, you can escape it with double quotes:
+
+```js
+const comma = NaturalRegex.from('starts with "comma"');
+comma.test('comma'); // true
+comma.test(','); // false
+```
+
+### <a name="start">start</a>
+Matches beginning of input. Without writing this, a regular expression can match a portion of text that is not necessary located at the beginning of the string.
+
+```js
+const oo = NaturalRegex.from('oo');
+const startsWithOo = NaturalRegex.from('start, oo');
+oo.test('foo'); // true, matches oo in foo
+startsWithOo.test('foo'); // false, oo not at the beginning of the string
+```
+
+### <a name="end">end</a>
+Matches end of input. Without writing this, the string can contains other character after the match.
+
+```js
+const oo = NaturalRegex.from('oo');
+const endsWithOo = NaturalRegex.from('oo, end');
+oo.test('foo bar'); // true, matches oo in foo
+endsWithOo.test('foo bar'); // false, oo not at the end of the string
+```
+
+### <a name="space">space</a>
+Matches an alphanumeric character, including space, tab, form feed, line feed.
+
+```js
+const space = NaturalRegex.from('space');
+space.test(' '); // true
+space.test('_'); // false
+```
+
+### <a name="nonspace">non space</a>
+Matches any non space character.
+
+```js
+const nonSpace = NaturalRegex.from('non space');
+nonSpace.test(' '); // false
+nonSpace.test('_'); // true
+```
 
 ### <a name="alphanumeric">alphanumeric</a>
 Matches an alphanumeric character (lowercase and uppercaseletter from A to Z, numbers from 0 to 9 and underscore).
@@ -123,36 +160,6 @@ nonAlphanumeric.test('a'); // false
 nonAlphanumeric.test('&'); // true
 ```
 
-### <a name="space">space</a>
-Matches an alphanumeric character, including space, tab, form feed, line feed.
-
-```js
-const space = NaturalRegex.from('space');
-space.test(' '); // true
-space.test('_'); // false
-```
-
-### <a name="nonspace">non space</a>
-Matches any non space character.
-
-```js
-const nonSpace = NaturalRegex.from('non space');
-nonSpace.test(' '); // false
-nonSpace.test('_'); // true
-```
-
-### <a name="null">null</a>
-Matches a null character (U+0000).
-
-### <a name="newline">newline, return</a>
-Matches a carriage return (U+000D).
-
-### <a name="linefeed">line feed</a>
-Matches a line feed (U+000D).
-
-### <a name="formfeed">form feed</a>
-Matches a form feed (U+000C).
-
 ### <a name="digit">digit</a>
 Matches a single digit character (number from 0 to 9).
 
@@ -171,9 +178,6 @@ nonDigit.test('7'); // false
 nonDigit.test('a'); // true
 ```
 
-### <a name="backspace">backspace</a>
-Matches a backspace (U+0008).
-
 ### <a name="anycharacter">any character</a>
 Matches any character.
 
@@ -183,6 +187,27 @@ anycharacter.test('7'); // true
 anycharacter.test('a'); // true
 anycharacter.test('%'); // true
 ```
+
+### <a name="tab">tab</a>
+Matches a tab (U+0009).
+
+### <a name="verticaltab">vertical tab</a>
+Matches a vertical tab (U+000B).
+
+### <a name="null">null</a>
+Matches a null character (U+0000).
+
+### <a name="newline">newline, return</a>
+Matches a carriage return (U+000D).
+
+### <a name="linefeed">line feed</a>
+Matches a line feed (U+000D).
+
+### <a name="formfeed">form feed</a>
+Matches a form feed (U+000C).
+
+### <a name="backspace">backspace</a>
+Matches a backspace (U+0008).
 
 ### <a name="hex">hex</a>
 Use hex with 2 or 4 hexadecimal digits to match the character with that code.

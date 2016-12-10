@@ -11,7 +11,7 @@ For this reason we have created [natural-regex-cli](https://github.com/mbasso/na
 
 ```js
 // using natural-regex
-const LoremFooOrBar = NaturalRegex.from('starts with "Lorem", then space and then "foo" or "bar"');
+const LoremFooOrBar = NaturalRegex.from('starts with Lorem, then space and then foo or bar');
 LoremFooOrBar.test('Lorem bar'); // this evaluates true
 LoremFooOrBar.test('Lorem text'); // this evaluates false
 

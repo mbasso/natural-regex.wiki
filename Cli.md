@@ -9,8 +9,8 @@ npm install -g natural-regex-cli
 Now, the cli is available in your pc and from the terminal you can run:
 
 ```bash
-natural-regex --parse "starts with \"Lorem\", then space and then \"foo\" or \"bar\""
-^(Lorem)\s(foo|bar) // this is the string that represents the regex
+natural-regex --parse "starts with Lorem, then space and then foo or bar"
+^(?:Lorem)\s(?:foo|bar) // this is the string that represents the regex
 ```
 
 Here is the table of the parameters and them usage:
@@ -54,9 +54,9 @@ $
 #### --parse
 
 ```bash
-$ natural-regex --parse 'starts with "Lorem", then "foo" or "bar".'
+$ natural-regex --parse 'starts with Lorem, then foo or bar.'
 
-    ^(Lorem)(foo|bar)
+    ^(?:Lorem)(?:foo|bar)
 
 $
 ```
@@ -64,10 +64,10 @@ $
 #### --object
 
 ```bash
-$ natural-regex --parse 'starts with "Lorem", then "foo" or "bar".' --object
+$ natural-regex --parse 'starts with Lorem, then foo or bar.' --object
 
-    Literal notation: /^(Lorem)(foo|bar)/
-    Constructor notation: new RegExp('^(Lorem)(foo|bar)')
+    Literal notation: /^(?:Lorem)(?:foo|bar)/
+    Constructor notation: new RegExp('^(?:Lorem)(?:foo|bar)')
 
 $
 ```

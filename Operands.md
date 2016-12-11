@@ -15,8 +15,8 @@ Here you can find the list of the operands. Please note that for the complex one
 - [tab](#tab)
 - [vertical tab](#verticaltab)
 - [null](#null)
-- [newline, return](#newline)
-- [line feed](#linefeed)
+- [return](#return)
+- [newline, line feed](#linefeed)
 - [form feed](#formfeed)
 - [backspace](#backspace)
 - [hex](#hex)
@@ -200,10 +200,10 @@ Matches a vertical tab (U+000B).
 ### <a name="null">null</a>
 Matches a null character (U+0000).
 
-### <a name="newline">newline, return</a>
+### <a name="return">return</a>
 Matches a carriage return (U+000D).
 
-### <a name="linefeed">line feed</a>
+### <a name="linefeed">newline, line feed</a>
 Matches a line feed (U+000D).
 
 ### <a name="formfeed">form feed</a>

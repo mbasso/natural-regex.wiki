@@ -1,4 +1,4 @@
-natural-regex is a parser based on [jison](http://zaa.ch/jison/) that consists in only one class with 4 properties that wraps the generated parser from [language.jison](https://github.com/mbasso/natural-regex/blob/master/src/language.jison) file. Basically, when we run the following
+natural-regex is a parser based on [jison](http://zaa.ch/jison/) that consists in only one class with 4 properties that wraps the generated parser from [language.jison](https://github.com/mbasso/natural-regex/blob/master/src/language.jison) and [language.jisonlex](https://github.com/mbasso/natural-regex/blob/master/src/language.jisonlex) file. Basically, when we run the following
 
 ```js
 npm run build
@@ -21,4 +21,4 @@ NaturalRegex.replace({
 }) // returns a new string with replaced values
 ```
 
-At this point, to modify the language you have to modify only the [language.jison](https://github.com/mbasso/natural-regex/blob/master/src/language.jison), so, if you want to contribute, you can add lex and grammar in this file.
+At this point, to modify the language you have to modify only the lexer [language.jisonlex](https://github.com/mbasso/natural-regex/blob/master/src/language.jisonlex) and the parser [language.jison](https://github.com/mbasso/natural-regex/blob/master/src/language.jison), so, if you want to contribute, you can add lex and grammar in these file.

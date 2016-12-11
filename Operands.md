@@ -92,12 +92,15 @@ const fooAndBar = NaturalRegex.from('foo, comma, space and then bar');
 fooAndBar.test('foo, bar'); // true
 ```
 
-If you want to match literally a word like "comma" that is a language keyword, you can escape it with double quotes:
+If you want to match literally a word like "comma" that is a language keyword, or a word like "operand", that ends with the language keyword "and", you can escape it with double quotes:
 
 ```js
 const comma = NaturalRegex.from('starts with "comma"');
 comma.test('comma'); // true
 comma.test(','); // false
+
+const operand = NaturalRegex.from('operand'); // parsing error
+const operand = NaturalRegex.from('"operand"'); // it works
 ```
 
 ### <a name="start">start</a>

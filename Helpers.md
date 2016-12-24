@@ -27,11 +27,17 @@ Here is the complete list of our helpers with their description
   - [locale](#locale)
   - [latitude](#latitude)
   - [longitude](#longitude)
+  - [bic](#bic)
+  - [iban](#iban)
   - [uuid](#uuid)
   - [guid](#guid)
   - [slug](#slug)
   - [hex](#hex)
   - [color name](#colorname)
+	- [Zip/postal code](#zippostalcode)
+		- [us zip code](#uszipcode)
+		- [canadian postal code](#canadianpostalcode)
+		- [uk postal code](#ukpostalcode)
 - [Date Helpers](#datehelpers)
   - [date](#date)
   - [dd, day](#dd)
@@ -335,6 +341,28 @@ longitude.test('.123456'); // false
 longitude.test('180.'); // false
 ```
 
+### <a name="bic">bic</a>
+
+Matches a bank identifier code.
+
+```js
+const bic = NaturalRegex.from('bic');
+bic.test('DABAIE2D'); // true
+bic.test('AAAAAAAAAAA'); // true
+bic.test('DABAIED'); // false
+```
+
+### <a name="iban">iban</a>
+
+Matches an iban.
+
+```js
+const iban = NaturalRegex.from('iban');
+iban.test('GB29RBOS60161331926819'); // true
+iban.test('TR330006100519786457841326'); // true
+iban.test('R330006100519786457841326'); // false
+```
+
 ### <a name="uuid">uuid</a>
 
 Matches a uuid, brackets and Guid.Empty are not valid, see [guid](#guid) instead.
@@ -544,6 +572,46 @@ Here is the list of the color names:
 |whitesmoke|
 |yellow|
 |yellowgreen|
+
+### <a name="zippostalcode">Zip/postal code</a>
+
+### <a name="uszipcode">us zip code</a>
+
+Matches a United States ZIP code.
+
+```js
+const code = NaturalRegex.from('us zip code');
+code.test('54365-2005'); // true
+code.test('54365'); // true
+code.test('54365-43'); // false
+code.test('5436-2005'); // false
+```
+
+### <a name="canadianpostalcode">canadian postal code</a>
+
+Matches a canadian postal code.
+
+```js
+const code = NaturalRegex.from('canadian postal code');
+code.test('J8A0Y3'); // true
+code.test('J8A023'); // false
+code.test('JVA0Y3'); // false
+```
+
+### <a name="ukpostalcode">uk postal code</a>
+
+Matches a uk postal code.
+
+```js
+const code = NaturalRegex.from('uk postal code');
+code.test('CW3 9SS'); // true
+code.test('SE5 0EG'); // true
+code.test('SE50EG'); // true
+code.test('WC2H 7LT'); // true
+code.test('aWC2H 7LT'); // false
+code.test('WC2H 7LTa'); // false
+code.test('WC2H'); // false
+```
 
 ## <a name="datehelpers">Date Helpers</a>
 A date helper is a particular type of helper with additional grouping properties that you can find [here](#combinedatehelpers).

@@ -17,12 +17,21 @@ Here is the complete list of our helpers with their description
   - [positive decimal](#positivedecimal)
 - [Complex Helpers](#complexhelpers)
   - [html tag](#htmltag)
+  - [ipv4](#ipv4)
+  - [ipv6](#ipv6)
   - [ip address](#ipaddress)
+  - [mac address](#macaddress)
   - [url](#url)
+  - [hostname](#hostname)
   - [email](#email)
   - [locale](#locale)
+  - [latitude](#latitude)
+  - [longitude](#longitude)
+  - [uuid](#uuid)
+  - [guid](#guid)
   - [slug](#slug)
   - [hex](#hex)
+  - [color name](#colorname)
 - [Date Helpers](#datehelpers)
   - [date](#date)
   - [dd, day](#dd)
@@ -202,14 +211,47 @@ htmlTag.test('<span foo="bar"'); // false
 htmlTag.test('<div>foo</div><div>bar</div>'); // false
 ```
 
+### <a name="ipv4">ipv4</a>
+
+Matches an [ipv4](#ipv4) address.
+
+```js
+const ipAddress = NaturalRegex.from('ipv4');
+ipAddress.test('255.255.255.255'); // true
+ipAddress.test('256.256.256.256'); // false
+```
+
+### <a name="ipv6">ipv6</a>
+
+Matches an [ipv6](#ipv6) address.
+
+```js
+const ipAddress = NaturalRegex.from('ipv6');
+ipAddress.test('2001:db8:85a3:8d3:1319:8a2e:370:7348'); // true
+ipAddress.test('2001:db8:85a3::8a2e:370:7334'); // true
+ipAddress.test('2001:db8:85a3::8a2g:370:7334'); // false, contains a "g"
+```
+
 ### <a name="ipaddress">ip address</a>
 
-Matches an ip address.
+Matches an [ipv4](#ipv4) or and [ipv6](#ipv6).
 
 ```js
 const ipAddress = NaturalRegex.from('ip address');
 ipAddress.test('255.255.255.255'); // true
-ipAddress.test('256.256.256.256'); // false
+ipAddress.test('2001:db8:85a3:8d3:1319:8a2e:370:7348'); // true
+```
+
+### <a name="macaddress">mac address</a>
+
+Matches a mac address with uppercase, lowercase letters and : or - as separator.
+
+```js
+const macAddress = NaturalRegex.from('macaddress');
+macAddress.test('3D:F2:C9:A6:B3:4F'); // true
+macAddress.test('3D-F2-C9-A6-B3-4F'); // true
+macAddress.test('3Z-F2-C9-A6-X3-4F'); // false
+macAddress.test('3D.F2.C9.A6.B3.4F'); // false
 ```
 
 ### <a name="url">url</a>
@@ -222,6 +264,17 @@ url.test('http://foo.bar/lorem'); // true
 url.test('https://foo.bar/lorem.exp'); // true
 url.test('foo.bar/lorem'); // true
 url.test('http://foo/lorem'); // false
+```
+
+### <a name="hostname">hostname</a>
+
+Matches an hostname.
+
+```js
+const hostname = NaturalRegex.from('hostname');
+hostname.test('example.org'); // true
+hostname.test('www.foo.bar'); // true
+hostname.test('foo.'); // false
 ```
 
 ### <a name="email">email</a>
@@ -246,14 +299,74 @@ locale.test('en'); // true
 locale.test('en-us'); // false
 ```
 
+### <a name="latitude">latitude</a>
+
+Matches a latitude.
+
+```js
+const latitude = NaturalRegex.from('start, latitude, end');
+latitude.test('+90.0'); // true
+latitude.test('-90.000'); // true
+latitude.test('45'); // true
+latitude.test('-90'); // true
+latitude.test('+90'); // true
+latitude.test('47.1231231'); // true
+latitude.test('-90.'); // false
+latitude.test('-91'); // false
+latitude.test('+90.1'); // false
+latitude.test('045'); // false
+```
+
+### <a name="longitude">longitude</a>
+
+Matches a longitude.
+
+```js
+const longitude = NaturalRegex.from('start, longitude, end');
+longitude.test('-127.554334'); // true
+longitude.test('180'); // true
+longitude.test('-180'); // true
+longitude.test('-180.0000'); // true
+longitude.test('+180'); // true
+longitude.test('179.99999999'); // true
+longitude.test('-190.'); // false
+longitude.test('200.111'); // false
+longitude.test('.123456'); // false
+longitude.test('180.'); // false
+```
+
+### <a name="uuid">uuid</a>
+
+Matches a uuid, brackets and Guid.Empty are not valid, see [guid](#guid) instead.
+
+```js
+const uuid = NaturalRegex.from('uuid');
+uuid.test('53fa9fa7-7b71-41c1-bb5b-306f4bf25aa4'); // true
+uuid.test('53FA9FA7-7B71-41C1-BB5B-306F4BF25AA4'); // true
+uuid.test('00000000-0000-0000-0000-000000000000'); // false
+uuid.test('53fa9fa7-7b71-61c1-bb5b-306f4bf25aa4'); // false, version char is invalid in "61c1"
+```
+
+### <a name="guid">guid</a>
+
+Matches a uuid, or Guid.Empty (all zeros). Brackets are not valid.
+
+```js
+const guid = NaturalRegex.from('guid');
+guid.test('53fa9fa7-7b71-41c1-bb5b-306f4bf25aa4'); // true
+guid.test('53FA9FA7-7B71-41C1-BB5B-306F4BF25AA4'); // true
+guid.test('00000000-0000-0000-0000-000000000000'); // true
+guid.test('53fa9fa7-7b71-61c1-bb5b-306f4bf25aa4'); // false, version char is invalid in "61c1"
+```
+
 ### <a name="slug">slug</a>
 
 Matches a slug (lowercase letters, numbers and -).
 
 ```js
 const slug = NaturalRegex.from('slug');
-ipAddress.test('foo-bar-lorem'); // true
-ipAddress.test('foo_bar_lorem'); // false
+slug.test('foo-bar-lorem'); // true
+slug.test('foo_bar_lorem'); // false
 ```
 
 ### <a name="hex">hex</a>
@@ -267,6 +380,170 @@ hex.test('#AF3'); // true
 hex.test('#1234567'); // false
 hex.test('#ZZZZZZ'); // false
 ```
+
+### <a name="colorname">color name</a>
+
+Matches a color name defined in the list below.
+
+```js
+const colorName = NaturalRegex.from('color name');
+colorName.test('white'); // true
+colorName.test('blue'); // true
+colorName.test('foo'); // false
+```
+
+Here is the list of the color names:
+
+|Color |
+|------|
+|aliceblue|
+|antiquewhite|
+|aqua|
+|aquamarine|
+|azure|
+|beige|
+|bisque|
+|black|
+|blanchedalmond|
+|blue|
+|blueviolet|
+|brown|
+|burlywood|
+|cadetblue|
+|chartreuse|
+|chocolate|
+|coral|
+|cornflowerblue|
+|cornsilk|
+|crimson|
+|cyan|
+|darkblue|
+|darkcyan|
+|darkgoldenrod|
+|darkgray|
+|darkgreen|
+|darkgrey|
+|darkkhaki|
+|darkmagenta|
+|darkolivegreen|
+|darkorange|
+|darkorchid|
+|darkred|
+|darksalmon|
+|darkseagreen|
+|darkslateblue|
+|darkslategray|
+|darkslategrey|
+|darkturquoise|
+|darkviolet|
+|deeppink|
+|deepskyblue|
+|dimgray|
+|dimgrey|
+|dodgerblue|
+|firebrick|
+|floralwhite|
+|forestgreen|
+|fuchsia|
+|gainsboro|
+|ghostwhite|
+|gold|
+|goldenrod|
+|gray|
+|green|
+|greenyellow|
+|grey|
+|honeydew|
+|hotpink|
+|indianred|
+|indigo|
+|ivory|
+|khaki|
+|lavender|
+|lavenderblush|
+|lawngreen|
+|lemonchiffon|
+|lightblue|
+|lightcoral|
+|lightcyan|
+|lightgoldenrodyellow|
+|lightgray|
+|lightgreen|
+|lightgrey|
+|lightpink|
+|lightsalmon|
+|lightseagreen|
+|lightskyblue|
+|lightslategray|
+|lightslategrey|
+|lightsteelblue|
+|lightyellow|
+|lime|
+|limegreen|
+|linen|
+|magenta|
+|maroon|
+|mediumaquamarine|
+|mediumblue|
+|mediumorchid|
+|mediumpurple|
+|mediumseagreen|
+|mediumslateblue|
+|mediumspringgreen|
+|mediumturquoise|
+|mediumvioletred|
+|midnightblue|
+|mintcream|
+|mistyrose|
+|moccasin|
+|navajowhite|
+|navy|
+|oldlace|
+|olive|
+|olivedrab|
+|orange|
+|orangered|
+|orchid|
+|palegoldenrod|
+|palegreen|
+|paleturquoise|
+|palevioletred|
+|papayawhip|
+|peachpuff|
+|peru|
+|pink|
+|plum|
+|powderblue|
+|purple|
+|rebeccapurple|
+|red|
+|rosybrown|
+|royalblue|
+|saddlebrown|
+|salmon|
+|sandybrown|
+|seagreen|
+|seashell|
+|sienna|
+|silver|
+|skyblue|
+|slateblue|
+|slategray|
+|slategrey|
+|snow|
+|springgreen|
+|steelblue|
+|tan|
+|teal|
+|thistle|
+|tomato|
+|turquoise|
+|violet|
+|wheat|
+|white|
+|whitesmoke|
+|yellow|
+|yellowgreen|
 
 ## <a name="datehelpers">Date Helpers</a>
 A date helper is a particular type of helper with additional grouping properties that you can find [here](#combinedatehelpers).

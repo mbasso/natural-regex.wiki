@@ -159,29 +159,29 @@ Here is the list of the available separators
 You can also use a range of character or number:
 
 ```js
-  const notFoo = NaturalRegex.from('in charset: from a to z, from 0 to 9;');
-  notFoo.test('a'); // true
-  notFoo.test('7'); // true
-  notFoo.test('A'); // false, uppercase
+  const inCharset = NaturalRegex.from('in charset: from a to z, from 0 to 9;');
+  inCharset.test('a'); // true
+  inCharset.test('7'); // true
+  inCharset.test('A'); // false, uppercase
 ```
 
 ### <a name="notincharset">not in charset: c0, c1, c2, ...., cn;</a>
 `in charset: c0, c1, c2, ...., cn;` matches a single character `cn` only if it is not present in the given list for example:
 
 ```js
-  const notFoo = NaturalRegex.from('not in charset: a, c, e;');
-  notFoo.test('a'); // false
-  notFoo.test('c'); // false
-  notFoo.test('x'); // true
+  const notInCharset = NaturalRegex.from('not in charset: a, c, e;');
+  notInCharset.test('a'); // false
+  notInCharset.test('c'); // false
+  notInCharset.test('x'); // true
 ```
 
 You can also use a range of character or number:
 
 ```js
-  const notFoo = NaturalRegex.from('not in charset: from a to c, from h to z;');
-  notFoo.test('a'); // false
-  notFoo.test('e'); // true
-  notFoo.test('z'); // false
+  const notInCharset = NaturalRegex.from('not in charset: from a to c, from h to z;');
+  notInCharset.test('a'); // false
+  notInCharset.test('e'); // true
+  notInCharset.test('z'); // false
 ```
 
 ### <a name="group">group e end group</a>

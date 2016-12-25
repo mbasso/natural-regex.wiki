@@ -22,6 +22,8 @@ Here you can find the list of the operators.
   - [in charset: c0, c1, c2, ...., cn;](#incharset)
   - [not in charset: c0, c1, c2, ...., cn;](#notincharset)
   - [group e end group](#group)
+  - [followed by](#followedby)
+  - [not followed by](#notfollowedby)
 
 ## <a name="separators">Separators</a>
 A separator is a special character that can be used to chain 2 expressions or to maintain a natural notation.
@@ -201,4 +203,54 @@ You can also use a range of character or number:
   `);
   withGroup.test('foo barbar'); // true
   withGroup.test('foo barfoo bar'); // false
+```
+
+### <a name="followedby">followed by</a>
+`e followed by e` is the same as [not followed by](#notfollowedby) but without negation, here is the correct example with it:
+
+```js
+NaturalRegex.replace({
+	string: 'foo,bar, lorem ipsum!',
+	match: 'foo, followed by non space',
+	replace: ', ',
+});
+// foo, bar, lorem ipsum!
+```
+
+### <a name="notfollowedby">not followed by</a>
+`e not followed by e` matches the first `e` only if it is not followed by the second. This is different from a separator, that matches both the first and the second `e`.
+For example, consider the case when we want to have a string in which all commas are followed by a space.
+If we have a string like this `foo,bar, lorem ipsum!`, we must perform some replacement.
+We can try with something like this:
+
+```js
+NaturalRegex.replace({
+	string: 'foo,bar, lorem ipsum!',
+	match: ',',
+	replace: ', ',
+});
+// foo, bar,  lorem ipsum!
+```
+
+In this case we obtain two spaces after `bar`, that is not so good, so we can try with a different match: replace only if there is a comma and a non-space
+
+```js
+NaturalRegex.replace({
+	string: 'foo,bar, lorem ipsum!',
+	match: 'foo, non space',
+	replace: ', ',
+});
+// foo, ar, lorem ipsum!
+```
+
+As we can see there is only one space after `bar`, but `bar` becomes only `ar`, this is because we have replaced both the comma and the letter.
+Now we can try with `not followed by`, using this, we can match only the comma followed by a non space.
+
+```js
+NaturalRegex.replace({
+	string: 'foo,bar, lorem ipsum!',
+	match: 'foo, not followed by space',
+	replace: ', ',
+});
+// foo, bar, lorem ipsum!
 ```

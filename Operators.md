@@ -150,10 +150,10 @@ Here is the list of the available separators
 `in charset: c0, c1, c2, ...., cn;` matches a single character `cn` only if it is present in the given list for example:
 
 ```js
-  const notFoo = NaturalRegex.from('in charset: a, c, e;');
-  notFoo.test('a'); // true
-  notFoo.test('c'); // true
-  notFoo.test('x'); // false
+  const inCharset = NaturalRegex.from('in charset: a, c, e;');
+  inCharset.test('a'); // true
+  inCharset.test('c'); // true
+  inCharset.test('x'); // false
 ```
 
 You can also use a range of character or number:

@@ -12,7 +12,7 @@ Here you can find the list of the operands. Please note that for the complex one
 - [digit](#digit)
 - [non digit](#nondigit)
 - [any character](#anycharacter)
-- [from {char/number} to {char/number}](#numbers)
+- [from {char/number} to {char/number}](#range)
 - [tab](#tab)
 - [vertical tab](#verticaltab)
 - [null](#null)

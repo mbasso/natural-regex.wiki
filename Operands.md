@@ -200,7 +200,7 @@ Matches any character or number in the given range (case sensitive).
 const aToD = NaturalRegex.from('from a to d');
 aToD.test('a'); // true
 aToD.test('e'); // false, out of range
-aToD.test('A); // false, uppercase
+aToD.test('A'); // false, uppercase
 // uppercase
 const aToD = NaturalRegex.from('from A to Z');
 // numbers

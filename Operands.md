@@ -12,6 +12,7 @@ Here you can find the list of the operands. Please note that for the complex one
 - [digit](#digit)
 - [non digit](#nondigit)
 - [any character](#anycharacter)
+- [from {char/number} to {char/number}](#numbers)
 - [tab](#tab)
 - [vertical tab](#verticaltab)
 - [null](#null)
@@ -189,6 +190,23 @@ const anycharacter = NaturalRegex.from('any character');
 anycharacter.test('7'); // true
 anycharacter.test('a'); // true
 anycharacter.test('%'); // true
+```
+
+### <a name="range">from {char/number} to {char/number}</a>
+Matches any character or number in the given range (case sensitive).
+
+```js
+// lowercase
+const aToD = NaturalRegex.from('from a to d');
+aToD.test('a'); // true
+aToD.test('e'); // false, out of range
+aToD.test('A); // false, uppercase
+// uppercase
+const aToD = NaturalRegex.from('from A to Z');
+// numbers
+const zeroToFour = NaturalRegex.from('from 0 to 4');
+aToD.test('0'); // true
+aToD.test('5'); // false, out of range
 ```
 
 ### <a name="tab">tab</a>

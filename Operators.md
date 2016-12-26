@@ -15,6 +15,7 @@ Here you can find the list of the operators.
   - [maxmimum {number} times](#maximumlength)
   - [from {number} to {number} times](#fromto)
   - [for {number} times](#fortimes)
+  - [(smallest)](#smallest)
 - [Others](#others)
   - [or](#or)
   - [starts with](#startswith)
@@ -22,6 +23,7 @@ Here you can find the list of the operators.
   - [in charset: c0, c1, c2, ...., cn;](#incharset)
   - [not in charset: c0, c1, c2, ...., cn;](#notincharset)
   - [group e end group](#group)
+  - [capture e end capture](#capture)
   - [followed by](#followedby)
   - [not followed by](#notfollowedby)
 
@@ -120,6 +122,35 @@ Here is the list of the available separators
   foo.test('foofoofoofoofoo'); // false, 5 times
 ```
 
+### <a name="smallest">(smallest)</a>
+`(smallest)` after a [repetition](#repetitions) operator, matches the smallest possible match, here is an example:
+
+```js
+  NaturalRegex.replace({
+    string: '<foo><bar /></foo>',
+    match: `
+      starts with <,
+      any character optional more times,
+      >
+    `,
+    replace: 'bar',
+  });
+  // without (smallest) this matches the entire string and returns: 'bar'
+  // this is because it searches the last >
+
+  NaturalRegex.replace({
+    string: '<foo><bar /></foo>',
+    match: `
+      starts with <,
+      any character optional more times (smallest),
+      >
+    `,
+    replace: 'bar',
+  });
+  // with (smallest) this matches only the first tag and returns: 'bar<bar /></foo>'
+  // this is because it searches the first >
+```
+
 ## <a name="others">Others</a>
 ### <a name="or">or</a>
 `e or e` matches only one between the first and the second `e`. For example, if we want to match only one between `foo` and `bar` we can write:
@@ -205,8 +236,22 @@ You can also use a range of character or number:
   withGroup.test('foo barfoo bar'); // false
 ```
 
+### <a name="capture">capture e end capture</a>
+`capture e end capture` is the same as [`group e end group`](#group) but remember the group, see [this](#https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp#grouping-back-references) for more information
+
+```js
+const capture = NaturalRegex.from(`
+	capture
+		foo, space and then bar
+	end capture
+	one or more times
+`);
+capture.test('foo barbar'); // true
+capture.test('foo barfoo bar'); // false
+```
+
 ### <a name="followedby">followed by</a>
-`e followed by e` is the same as [not followed by](#notfollowedby) but without negation, here is the correct example with it:
+`e followed by e` is the same as [`not followed by`](#notfollowedby) but without negation, here is the correct example with it:
 
 ```js
 NaturalRegex.replace({

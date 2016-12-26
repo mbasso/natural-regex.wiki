@@ -13,11 +13,12 @@ import { parser } from './language'; // language.js, get parser attribute
 
 NaturalRegex.parser // represents the original parser with no modifications
 NaturalRegex.parse(code: string) // use NaturalRegex.parser to parse the given string
-NaturalRegex.from(code: string, flags: string) // returns a new RegExp using NaturalRegex.parse
+NaturalRegex.from(code: string, flags: string or object) // returns a new RegExp using NaturalRegex.parse
 NaturalRegex.replace({
   string: string to replace,
   match: natural regex string,
   replace: string that replaces matches,
+  flags: string or object,
 }) // returns a new string with replaced values
 ```
 

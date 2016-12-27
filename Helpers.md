@@ -265,7 +265,7 @@ macAddress.test('3D.F2.C9.A6.B3.4F'); // false
 Matches a url. http, https or nothing. Other protocols are not supported at the moment.
 
 ```js
-const hex = NaturalRegex.from('email');
+const hex = NaturalRegex.from('url');
 url.test('http://foo.bar/lorem'); // true
 url.test('https://foo.bar/lorem.exp'); // true
 url.test('foo.bar/lorem'); // true
@@ -290,8 +290,7 @@ Matches an email.
 ```js
 const hex = NaturalRegex.from('email');
 email.test('foo@bar.com'); // true
-email.test('foo@bar'); // false
-email.test('foo@bar.loremipsum'); // false
+email.test('foo@bar..loremipsum'); // false
 ```
 
 ### <a name="locale">locale</a>

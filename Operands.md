@@ -21,6 +21,7 @@ Here you can find the list of the operands. Please note that for the complex one
 - [form feed](#formfeed)
 - [backspace](#backspace)
 - [hex](#hex)
+- [unicode](#unicode)
 - [ctrl+](#ctrl)
 
 ### <a name="number">number</a>
@@ -236,6 +237,17 @@ Use hex with 2 or 4 hexadecimal digits to match the character with that code.
 ```js
 // 61 is the hexademical representation of character 'a'
 const a = NaturalRegex.from('hex 61');
+a.test('a'); // true
+a.test('b'); // false
+```
+
+### <a name="unicode">unicode</a>
+Use unicode with 4 or 5 hexadecimal digits to match the character with that code.
+This can be used only if sticky flag (y) is active. 
+
+```js
+// 0061 is the hexademical representation of character 'a'
+const a = NaturalRegex.from('unicode 0061');
 a.test('a'); // true
 a.test('b'); // false
 ```

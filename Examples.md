@@ -1,6 +1,8 @@
 - [Validate function arguments](#functionarguments)
-- [Validate HTML ids](#htmlids)
 - [Validate form](#form)
+- [Validate HTML ids](#htmlids)
+- [Combining natural-regex](#combiningnaturalregex)
+- [Integrate natural-regex with native regex](#integratenaturalwithnative)
 - [Replace strings](#replace)
 
 ### <a name="functionarguments">Validate function arguments</a>
@@ -17,6 +19,24 @@ function makeDraggable(element, axis) {
                                 .test(axis);
   if (!isAxisValid) {
     throw new Error('axis parameter is not valid');
+  }
+}
+```
+
+### <a name="form">Validate form</a>
+Validate a text field using helpers is very simple, you can validate email and date field instantly
+
+```js
+function validateForm() {
+  const form = document.forms['exampleForm'];
+  const isEmailValid = NaturalRegex
+                                .from('starts with email, end')
+                                .test(form.email.value);
+  const isDateValid = NaturalRegex
+                                .from('starts with dd/MM/yyyy, end')
+                                .test(form.date.value);
+  if (!isEmailValid || !isDateValid) {
+    throw new Error('values are not valid');
   }
 }
 ```
@@ -41,22 +61,33 @@ htmlId.test('4_foo'); // false
 htmlId.test('bar_foo'); // true
 ```
 
-### <a name="form">Validate form</a>
-Validate a text field using helpers is very simple, you can validate email and date field instantly
+### <a name="combiningnaturalregex">Combining natural-regex</a>
+
+If you want to combine some natural-regex, you can simply combine strings:
 
 ```js
-function validateForm() {
-  const form = document.forms['exampleForm'];
-  const isEmailValid = NaturalRegex
-                                .from('starts with email, end')
-                                .test(form.email.value);
-  const isDateValid = NaturalRegex
-                                .from('starts with dd/MM/yyyy, end')
-                                .test(form.date.value);
-  if (!isEmailValid || !isDateValid) {
-    throw new Error('values are not valid');
-  }
-}
+const foo = 'starts with foo';
+const bar = 'ends with bar';
+const fooAndBar = NaturalRegex.from(`${foo}, space, ${bar}`);
+```
+
+### <a name="integratenaturalwithnative">Integrate natural-regex with native regex</a>
+
+If you want to combine a natural-regex with a native regex, you can do that in 2 ways.
+Supposing that we want to concatenate two regex with a space (\s) we can do the following:
+
+```js
+// first way, using strings
+const foo = 'starts with foo'; // natural-regex
+const bar = 'bar$'; // native regex
+const fooAndBar = new RegExp(
+	NaturalRegex.parse(foo) + '\\s' + bar
+);
+
+// second way, with objects
+const foo = NaturalRegex.from('starts with foo');
+const bar = new RegExp('bar$');
+const fooAndBar = new RegExp(foo.source + '\\s' +  bar.source);
 ```
 
 ### <a name="replace">Replace strings</a>

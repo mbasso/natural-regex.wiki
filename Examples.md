@@ -1,5 +1,5 @@
 - [Validate function arguments](#functionarguments)
-- [Validate HTML 4 ids](#htmlids)
+- [Validate HTML ids](#htmlids)
 - [Validate form](#form)
 - [Replace strings](#replace)
 
@@ -21,7 +21,7 @@ function makeDraggable(element, axis) {
 }
 ```
 
-### <a name="htmlids">Validate HTML 4 ids</a>
+### <a name="htmlids">Validate HTML ids</a>
 Supposing that we want to validate an id in HTML 4 (we are not using HTML 5 because is more permissive, we want to build a quite complex regex) and we have this specification
 
 > ID and NAME tokens must begin with a letter ([A-Za-z]) and may be followed by any number of letters, digits ([0-9]), hyphens ("-"), underscores ("_"), colons (":"), and periods (".").

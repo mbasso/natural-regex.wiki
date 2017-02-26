@@ -35,9 +35,14 @@ Here is the complete list of our helpers with their description
   - [hex](#hex)
   - [color name](#colorname)
   - [Zip/postal code](#zippostalcode)
-    - [us zip code](#uszipcode)
-    - [canadian postal code](#canadianpostalcode)
-    - [uk postal code](#ukpostalcode)
+    - [us zip/postal code](#uszipcode)
+    - [canadian zip/postal code](#canadianpostalcode)
+    - [uk zip/postal code](#ukpostalcode)
+    - [brazilian zip/postal code](#brazilianpostalcode)
+  - [brainfuck code](#brainfuckcode)
+  - [morse code](#morsecode)
+  - [youtube channel](#youtubechannel)
+  - [youtube video](#youtubevideo)
 - [Date Helpers](#datehelpers)
   - [date](#date)
   - [dd, day](#dd)
@@ -610,6 +615,57 @@ code.test('WC2H 7LT'); // true
 code.test('aWC2H 7LT'); // false
 code.test('WC2H 7LTa'); // false
 code.test('WC2H'); // false
+```
+
+### <a name="brazilianpostalcode">brazilian postal code</a>
+
+Matches a brazilian postal code.
+
+```js
+const code = NaturalRegex.from('brazilian postal code');
+code.test('00000-000'); // true
+code.test('00000-00'); // false
+code.test('0000-000'); // false
+```
+
+### <a name="brainfuckcode">brainfuck code</a>
+
+Matches a [brainfuck](https://it.wikipedia.org/wiki/Brainfuck) code.
+
+```js
+const code = NaturalRegex.from('brainfuck code');
+code.test(',>,,>++++++++[<------<------>>-]'); // true
+code.test(',>,,>++++++!!$<------<------>>-]'); // false
+```
+
+### <a name="morsecode">morse code</a>
+
+Matches a [morse](https://en.wikipedia.org/wiki/Morse_code) code.
+
+```js
+const code = NaturalRegex.from('morse code');
+code.test('..-. --- ---'); // true
+code.test('..-. !-- ---'); // false
+```
+
+### <a name="youtubechannel">youtube channel</a>
+
+Matches a youtube channel url.
+
+```js
+const url = NaturalRegex.from('youtube channel');
+url.test('https://www.youtube.com/channel/UCY41lZvsCbPNKVfuTA2HsnA'); // true
+url.test('http://www.youtube.com/channel/UY41lZvsCbPNKVfuTA2HsnA'); // false
+```
+
+### <a name="youtubevideo">youtube video</a>
+
+Matches a youtube video url.
+
+```js
+const url = NaturalRegex.from('youtube video');
+url.test('https://youtu.be/TZeCUEZKoyk'); // true
+url.test('http://youtu.be/TeCUEZKoyk'); // false
 ```
 
 ## <a name="datehelpers">Date Helpers</a>
